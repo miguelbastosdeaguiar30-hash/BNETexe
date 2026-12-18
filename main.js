@@ -35,10 +35,19 @@ function createWindow() {
     }
   });
 
-  mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  // Carrega a BNET do site oficial: assim o login com Google funciona
+  // (arquivo local file:// é recusado pelo Firebase) e o conteúdo
+  // está sempre atualizado. Sem internet, cai pra cópia local.
+  mainWindow.loadURL('https://miguelbastosdeaguiar30-hash.github.io/BNET/').catch(() => {
+    mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  });
 
   // Links externos (http/https) abrem no navegador padrão, não dentro do app
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    // Popup do login Google/Firebase abre dentro do app
+    if (url.includes('firebaseapp.com') || url.includes('accounts.google.com')) {
+      return { action: 'allow' };
+    }
     if (url.startsWith('http://') || url.startsWith('https://')) {
       shell.openExternal(url);
     }
@@ -47,7 +56,11 @@ function createWindow() {
   mainWindow.webContents.on('will-navigate', (event, url) => {
     // A BNET é um arquivo local; navegação pra fora vai pro navegador.
     // (Login com Google usa popup e continua funcionando.)
-    if (!url.startsWith('file://')) {
+    const allowed = url.startsWith('file://')
+      || url.startsWith('https://miguelbastosdeaguiar30-hash.github.io/')
+      || url.includes('firebaseapp.com')
+      || url.includes('accounts.google.com');
+    if (!allowed) {
       event.preventDefault();
       shell.openExternal(url);
     }
