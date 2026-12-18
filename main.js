@@ -38,8 +38,11 @@ function createWindow() {
   // Carrega a BNET do site oficial: assim o login com Google funciona
   // (arquivo local file:// é recusado pelo Firebase) e o conteúdo
   // está sempre atualizado. Sem internet, cai pra cópia local.
-  mainWindow.loadURL('https://miguelbastosdeaguiar30-hash.github.io/BNET/').catch(() => {
-    mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  // Sem cache: sempre pega a versão mais nova do site
+  session.defaultSession.clearCache().finally(() => {
+    mainWindow.loadURL('https://miguelbastosdeaguiar30-hash.github.io/BNET/', { extraHeaders: 'pragma: no-cache\n' }).catch(() => {
+      mainWindow.loadFile(path.join(__dirname, 'index.html'));
+    });
   });
 
   // Links externos (http/https) abrem no navegador padrão, não dentro do app
