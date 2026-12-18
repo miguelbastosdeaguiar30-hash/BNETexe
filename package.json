@@ -1,0 +1,57 @@
+{
+  "author": "Miguel Bastos",
+  "build": {
+    "appId": "com.miguelbastos.bnet",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "shortcutName": "BNET"
+    },
+    "productName": "BNET",
+    "publish": [
+      {
+        "owner": "miguelbastosdeaguiar30-hash",
+        "provider": "github",
+        "repo": "BNET-EXE"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "description": "BNET — Compartilhar é inevitável. Rede social privada com grupos, voz, vídeo e compartilhamento de tela.",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "bnet",
+  "scripts": {
+    "dist": "electron-builder --win",
+    "publish": "electron-builder --win --publish always",
+    "start": "electron ."
+  },
+  "version": "1.0.0"
+}
