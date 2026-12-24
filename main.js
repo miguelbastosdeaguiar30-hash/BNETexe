@@ -1,6 +1,6 @@
 // BNET — aplicativo desktop (Electron)
 // Compartilhar é inevitável. 🐆
-const { app, BrowserWindow, Menu, shell, session, desktopCapturer, dialog } = require('electron');
+const { app, BrowserWindow, Menu, shell, session, desktopCapturer, dialog, net } = require('electron');
 const path = require('path');
 
 let mainWindow = null;
@@ -35,14 +35,12 @@ function createWindow() {
     }
   });
 
-  // Carrega a BNET do site oficial: assim o login com Google funciona
-  // (arquivo local file:// é recusado pelo Firebase) e o conteúdo
-  // está sempre atualizado. Sem internet, cai pra cópia local.
-  // Sem cache: sempre pega a versão mais nova do site
-  session.defaultSession.clearCache().finally(() => {
-    mainWindow.loadURL('https://miguelbastosdeaguiar30-hash.github.io/BNET/', { extraHeaders: 'pragma: no-cache\n' }).catch(() => {
-      mainWindow.loadFile(path.join(__dirname, 'index.html'));
-    });
+  loadSite();
+
+  // F5 / Ctrl+R: recarrega buscando a versão mais nova (sem cache)
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    const reload = input.type === 'keyDown' && (input.key === 'F5' || ((input.control || input.meta) && input.key.toLowerCase() === 'r'));
+    if (reload) { event.preventDefault(); loadSite(); }
   });
 
   // Links externos (http/https) abrem no navegador padrão, não dentro do app
@@ -70,6 +68,53 @@ function createWindow() {
   });
 
   mainWindow.on('closed', () => { mainWindow = null; });
+}
+
+const SITE_URL = 'https://miguelbastosdeaguiar30-hash.github.io/BNET/';
+let snoozeUpdateCheckUntil = 0;
+
+// Carrega a BNET do site oficial: assim o login com Google funciona
+// (arquivo local file:// é recusado pelo Firebase) e o conteúdo
+// está sempre atualizado. Sem internet, cai pra cópia local.
+// Cache limpo + endereço com carimbo: o GitHub Pages manda
+// Cache-Control de 10 min e o app aberto nunca recarregava sozinho,
+// então ele podia ficar preso numa versão velha do site.
+function loadSite() {
+  if (!mainWindow) return;
+  session.defaultSession.clearCache().finally(() => {
+    if (!mainWindow) return;
+    mainWindow.loadURL(SITE_URL + '?t=' + Date.now(), {
+      extraHeaders: 'pragma: no-cache\ncache-control: no-cache\n'
+    }).catch(() => {
+      if (mainWindow) mainWindow.loadFile(path.join(__dirname, 'index.html'));
+    });
+  });
+}
+
+// Com o app aberto, confere de tempos em tempos se saiu versão nova
+// do site e oferece recarregar (sem derrubar quem está em chamada).
+async function checkSiteUpdate() {
+  if (!mainWindow || Date.now() < snoozeUpdateCheckUntil) return;
+  try {
+    const current = await mainWindow.webContents.executeJavaScript(
+      "document.querySelector('meta[name=\"bnet-version\"]')?.content || ''", true);
+    if (!current) return;
+    const res = await net.fetch(SITE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    const html = await res.text();
+    const latest = (html.match(/name="bnet-version" content="([^"]+)"/) || [])[1];
+    if (!latest || latest === current) return;
+    const { response } = await dialog.showMessageBox(mainWindow, {
+      type: 'info',
+      title: 'BNET atualizada! 🐆',
+      message: `Saiu a versão ${latest} da BNET (você está na ${current}).`,
+      detail: 'Recarregar agora pra usar a versão nova? Se estiver em chamada, escolha Depois.',
+      buttons: ['Recarregar agora', 'Depois'],
+      defaultId: 0,
+      cancelId: 1
+    });
+    if (response === 0) loadSite();
+    else snoozeUpdateCheckUntil = Date.now() + 60 * 60 * 1000;
+  } catch (e) { /* sem internet: tenta no próximo ciclo */ }
 }
 
 // Permissões: câmera, microfone e compartilhar tela liberados pra BNET
@@ -159,6 +204,7 @@ app.whenReady().then(() => {
   setupPermissions();
   createWindow();
   setupAutoUpdate();
+  setInterval(checkSiteUpdate, 10 * 60 * 1000);
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
