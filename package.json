@@ -9,7 +9,8 @@
       "main.js",
       "preload.js",
       "index.html",
-      "package.json"
+      "package.json",
+      "build/icon.png"
     ],
     "nsis": {
       "allowToChangeInstallationDirectory": true,
@@ -55,5 +56,5 @@
     "publish": "electron-builder --win --publish always",
     "start": "electron ."
   },
-  "version": "1.0.4"
+  "version": "1.0.5"
 }

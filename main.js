@@ -1,9 +1,12 @@
 // BNET — aplicativo desktop (Electron)
 // Compartilhar é inevitável. 🐆
-const { app, BrowserWindow, Menu, shell, session, desktopCapturer, dialog, net, ipcMain, screen } = require('electron');
+const { app, BrowserWindow, Menu, Tray, Notification, shell, session, desktopCapturer, dialog, net, ipcMain, screen } = require('electron');
 const path = require('path');
 
 let mainWindow = null;
+let tray = null;
+let quitting = false;
+let trayHintShown = false;
 
 // Só uma cópia do app aberta por vez (igual Discord)
 const gotLock = app.requestSingleInstanceLock();
@@ -13,6 +16,7 @@ if (!gotLock) {
   app.on('second-instance', () => {
     if (mainWindow) {
       if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
       mainWindow.focus();
     }
   });
@@ -68,6 +72,23 @@ function createWindow() {
     }
   });
 
+  // Fechar a janela manda pra bandeja do Windows (igual Discord):
+  // o programa continua rodando e avisando mensagem/ligação.
+  // Sair de verdade é pelo menu da bandeja (botão direito -> Sair).
+  // Push com o programa totalmente fechado não existe no Electron
+  // (sem serviço de push do Google); a bandeja é o caminho honesto.
+  mainWindow.on('close', (event) => {
+    if (quitting) return;
+    event.preventDefault();
+    mainWindow.hide();
+    if (!trayHintShown && Notification.isSupported()) {
+      trayHintShown = true;
+      new Notification({
+        title: 'BNET continua na bandeja 🐆',
+        body: 'Ela segue avisando mensagem e ligação. Pra sair de verdade, botão direito no ícone da bandeja → Sair.'
+      }).show();
+    }
+  });
   mainWindow.on('closed', () => { mainWindow = null; if (popupWindow && !popupWindow.isDestroyed()) { popupClosing = true; popupWindow.close(); } });
 }
 
@@ -286,7 +307,30 @@ function setupPopupIpc() {
   });
 }
 
+function setupTray() {
+  try {
+    tray = new Tray(path.join(__dirname, 'build', 'icon.png'));
+  } catch (e) { console.error('Bandeja indisponível:', e); return; }
+  tray.setToolTip('BNET — Compartilhar é inevitável');
+  const showApp = () => {
+    if (!mainWindow) { createWindow(); return; }
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+  };
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Abrir a BNET', click: showApp },
+    { type: 'separator' },
+    { label: 'Sair da BNET', click: () => { quitting = true; app.quit(); } }
+  ]));
+  tray.on('click', showApp);
+  tray.on('double-click', showApp);
+}
+
 app.whenReady().then(() => {
+  // Notificação nativa do Windows precisa do appId registrado
+  if (process.platform === 'win32') app.setAppUserModelId('com.miguelbastos.bnet');
+  setupTray();
   setupPopupIpc();
   // Menu mínimo (sem barra de menu feia no Windows)
   Menu.setApplicationMenu(null);
@@ -300,6 +344,8 @@ app.whenReady().then(() => {
   });
 });
 
+app.on('before-quit', () => { quitting = true; });
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
+  // Com a bandeja ativa, fechar a janela não encerra o programa.
+  if (!tray && process.platform !== 'darwin') app.quit();
 });
