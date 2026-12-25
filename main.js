@@ -1,6 +1,6 @@
 // BNET — aplicativo desktop (Electron)
 // Compartilhar é inevitável. 🐆
-const { app, BrowserWindow, Menu, shell, session, desktopCapturer, dialog, net } = require('electron');
+const { app, BrowserWindow, Menu, shell, session, desktopCapturer, dialog, net, ipcMain, screen } = require('electron');
 const path = require('path');
 
 let mainWindow = null;
@@ -31,7 +31,8 @@ function createWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
-      sandbox: true
+      sandbox: true,
+      preload: path.join(__dirname, 'preload.js')
     }
   });
 
@@ -67,7 +68,7 @@ function createWindow() {
     }
   });
 
-  mainWindow.on('closed', () => { mainWindow = null; });
+  mainWindow.on('closed', () => { mainWindow = null; if (popupWindow && !popupWindow.isDestroyed()) { popupClosing = true; popupWindow.close(); } });
 }
 
 const SITE_URL = 'https://miguelbastosdeaguiar30-hash.github.io/BNET/';
@@ -198,7 +199,95 @@ function setupAutoUpdate() {
   }, 4 * 60 * 60 * 1000);
 }
 
+
+// ===== Popup externo da chamada (sai da janela do app) =====
+// Janelinha always-on-top com a grade quadrada da chamada (quadro
+// composto que o site manda 5x/s: ate 6 pessoas, video/avatar,
+// contorno verde falando). Arrasta pra onde quiser, clica pra voltar
+// pra BNET, x fecha sem sair da chamada.
+let popupWindow = null;
+let popupClosing = false;
+const POPUP_HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box} body{margin:0;background:#1e1f22;color:#f2f3f5;
+  font-family:system-ui,sans-serif;padding:9px;-webkit-app-region:drag;user-select:none}
+  #title{font-weight:800;font-size:13px;margin:0 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #frame{width:100%;aspect-ratio:1/1;display:block;border-radius:12px;background:#111214;cursor:pointer;-webkit-app-region:no-drag}
+  .row{display:flex;gap:6px;justify-content:center;margin-top:8px}
+  button{width:40px;height:40px;border-radius:50%;border:0;background:#383a40;color:#fff;
+  font-size:17px;cursor:pointer;-webkit-app-region:no-drag}
+  button:hover{filter:brightness(1.2)} button.hang{background:#e03131}
+  </style></head><body>
+  <div id="title">BNET</div><img id="frame" alt="Chamada">
+  <div class="row"><button id="mute" title="Mutar/desmutar">🎤</button>
+  <button id="hang" class="hang" title="Sair da chamada">📞</button>
+  <button id="close" title="Fechar popup (continua na chamada)">×</button></div>
+  <script>
+    const { ipcRenderer } = require('electron');
+    ipcRenderer.on('state', (_e, st) => {
+      if (st.frame) document.getElementById('frame').src = st.frame;
+      if (st.title) document.getElementById('title').textContent = st.title;
+      document.getElementById('mute').textContent = st.muted ? '🔇' : '🎤';
+    });
+    document.getElementById('frame').onclick = () => ipcRenderer.send('bnet-popup-action-from-popup', 'open');
+    document.getElementById('mute').onclick = () => ipcRenderer.send('bnet-popup-action-from-popup', 'mute');
+    document.getElementById('hang').onclick = () => ipcRenderer.send('bnet-popup-action-from-popup', 'hang');
+    document.getElementById('close').onclick = () => ipcRenderer.send('bnet-popup-action-from-popup', 'close');
+  </script></body></html>`;
+
+function sendPopupState(state) {
+  if (popupWindow && !popupWindow.isDestroyed()) {
+    popupWindow.webContents.send('state', state || {});
+  }
+}
+function createPopupWindow() {
+  const area = screen.getPrimaryDisplay().workArea;
+  popupWindow = new BrowserWindow({
+    width: 300, height: 372,
+    x: area.x + area.width - 316, y: area.y + area.height - 388,
+    frame: false, resizable: false, skipTaskbar: true,
+    alwaysOnTop: true, backgroundColor: '#1e1f22',
+    title: 'BNET — chamada',
+    webPreferences: { nodeIntegration: true, contextIsolation: false, sandbox: false }
+  });
+  popupWindow.setAlwaysOnTop(true, 'screen-saver');
+  popupWindow.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(POPUP_HTML));
+  popupWindow.on('closed', () => {
+    popupWindow = null;
+    if (!popupClosing && mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('bnet-popup-action', 'closed');
+    }
+    popupClosing = false;
+  });
+}
+function setupPopupIpc() {
+  ipcMain.handle('bnet-popup-show', (_e, state) => {
+    if (!popupWindow || popupWindow.isDestroyed()) createPopupWindow();
+    popupWindow.showInactive();
+    const send = () => sendPopupState(state);
+    if (popupWindow.webContents.isLoading()) popupWindow.webContents.once('did-finish-load', send);
+    else send();
+    return { ok: true };
+  });
+  ipcMain.on('bnet-popup-update', (_e, state) => sendPopupState(state));
+  ipcMain.on('bnet-popup-hide', () => {
+    if (popupWindow && !popupWindow.isDestroyed()) { popupClosing = true; popupWindow.close(); }
+  });
+  ipcMain.on('bnet-popup-action-from-popup', (_e, action) => {
+    if (action === 'close' && popupWindow && !popupWindow.isDestroyed()) {
+      popupClosing = true; popupWindow.close();
+    }
+    if (action === 'open' && mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show(); mainWindow.focus();
+    }
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('bnet-popup-action', action);
+    }
+  });
+}
+
 app.whenReady().then(() => {
+  setupPopupIpc();
   // Menu mínimo (sem barra de menu feia no Windows)
   Menu.setApplicationMenu(null);
   setupPermissions();

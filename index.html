@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.9">
+<meta name="bnet-version" content="2026-12-24.16">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -257,35 +257,33 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 
 /* ===== popup flutuante da chamada: arrasta pra onde quiser, clica e abre o painel ===== */
 .callfloat{position:fixed;right:14px;top:calc(64px + env(safe-area-inset-top,0px));z-index:55;
-  display:flex;align-items:center;gap:8px;width:262px;max-width:calc(100vw - 20px);padding:9px 10px;
+  display:flex;flex-direction:column;gap:7px;width:min(252px,72vw);padding:9px;
   background:#1e1f22;color:#f2f3f5;border:1px solid rgba(255,255,255,.14);border-radius:16px;
   box-shadow:0 14px 36px rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .callfloat[hidden]{display:none}
 .callfloat.dragging{cursor:grabbing;box-shadow:0 20px 44px rgba(0,0,0,.6)}
 .callfloat.snapping{transition:left .18s ease,top .18s ease}
-.callfloat .cf-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:transparent;color:inherit;text-align:left;padding:0;border:0;cursor:pointer}
-.cf-avs{display:flex;flex:none;padding-left:8px}
-.cf-avs .cf-av{margin-left:-8px;border-radius:50%}
-.cf-avs .av{width:36px;height:36px;font-size:16px;border:2px solid #1e1f22}
-.cf-avs .cf-more{width:36px;height:36px;margin-left:-8px;border-radius:50%;border:2px solid #1e1f22;background:#383a40;color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
-.cf-av.speaking .av{box-shadow:0 0 0 2.5px #23a55a,0 0 0 4.5px rgba(35,165,90,.4)}
-.cf-texts{min-width:0}
+.cf-head{display:flex;align-items:center;gap:6px;min-width:0}
+.cf-texts{flex:1;min-width:0}
 .cf-title{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cf-sub{font-size:12px;color:#b5bac1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-sub{font-size:11.5px;color:#b5bac1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cf-sub .cf-muted{color:#ff8a80}
-.cf-acts{display:flex;gap:5px;flex:none}
+/* grade quadrada adaptativa: 1=1x1, 2=2x1, 3-4=2x2, 5-6=3x2 (max 6) */
+.cf-grid{display:grid;gap:3px;width:100%;aspect-ratio:1/1;background:#111214;border-radius:12px;overflow:hidden;padding:0;border:0;cursor:pointer}
+.cf-cell{position:relative;overflow:hidden;background:#2b2d31;border-radius:8px;min-width:0;min-height:0}
+.cf-cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cf-cell .cf-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cf-cell .cf-fallback .av{width:44%;height:auto;aspect-ratio:1/1;font-size:26px}
+.cf-cell .cf-name{position:absolute;left:4px;bottom:4px;max-width:calc(100% - 8px);background:rgba(0,0,0,.62);color:#fff;
+  font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-cell.speaking{box-shadow:inset 0 0 0 3px #23a55a}
+.cf-acts{display:flex;gap:5px;justify-content:center}
 .cf-act{width:38px;height:38px;border-radius:50%;border:0;background:#383a40;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .cf-act svg.ic{width:18px;height:18px}
 .cf-act:hover{filter:brightness(1.2)}
 .cf-act.off{background:#fff;color:#1e1f22}
 .cf-act.hang{background:var(--bad)}
-.cf-act.min{background:#2b2d31;color:#fff;width:34px;font-size:19px;font-weight:800;line-height:1}
-.cf-expand{display:none}
-.callfloat.compact{width:auto;border-radius:99px;padding:7px 9px}
-.callfloat.compact .cf-texts,.callfloat.compact .cf-acts{display:none}
-.callfloat.compact .cf-expand{display:flex;position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;
-  border:2px solid #1e1f22;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:800;padding:0;cursor:pointer}
+.cf-act.min{background:#2b2d31;color:#fff;width:30px;height:30px;font-size:17px;font-weight:800;line-height:1;flex:none}
 @media (min-width:861px){ .callfloat{top:18px} }
 
 /* minigame de pintar em grupo */
@@ -527,6 +525,8 @@ h1,h2,h3,.sora,.brand,.bigcode,.invitecode,.codeinput input,.joinrow input,.rail
 .voicemember .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .voicemember svg.ic{width:16px;height:16px;flex:none}
 .voicemember .muted-ic{color:var(--coral)}
+.kickbtn{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:6px;background:transparent;cursor:pointer;font-size:14px;opacity:.75}
+.kickbtn:hover{background:rgba(237,66,69,.22);opacity:1}
 .voicehint{margin:2px 16px 6px 38px;font-size:12px;color:var(--muted);font-weight:600}
 .datesep{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:var(--muted);font-size:12px;font-weight:800}
 .datesep::before,.datesep::after{content:"";flex:1;border-top:1px solid rgba(255,255,255,.09)}
@@ -887,10 +887,46 @@ body[data-view="dm"] .bottomnav{display:none!important}
   .welcome::before,.brand::after,.chanhead::after,.viewhead::after,.chat-head::after,.mascot-banner::after{animation:none}
   #xmasSnow{display:none}
 }
+
+/* placa pendurada: aviso pra quem esta no navegador baixar o app */
+#bnetBrowserSign{position:fixed;left:50%;top:0;z-index:95;width:min(430px,calc(100vw - 28px));
+  transform:translate(-50%,-115%);transform-origin:50% -40px;pointer-events:none;
+  animation:bnetSignDrop .9s cubic-bezier(.2,1.35,.35,1) .35s forwards}
+#bnetBrowserSign .sign-ropes{position:relative;height:74px}
+#bnetBrowserSign .sign-ropes::before,#bnetBrowserSign .sign-ropes::after{content:"";position:absolute;top:-8px;width:5px;height:86px;border-radius:99px;
+  background:repeating-linear-gradient(45deg,#8a5a2b 0 5px,#c58a45 5px 10px);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+#bnetBrowserSign .sign-ropes::before{left:42px;transform:rotate(7deg);transform-origin:top}
+#bnetBrowserSign .sign-ropes::after{right:42px;transform:rotate(-7deg);transform-origin:top}
+#bnetBrowserSign .sign-board{pointer-events:auto;position:relative;text-align:center;color:#2b1608;
+  background:linear-gradient(180deg,#f4c97b,#dfa94f);border:4px solid #7c4a1d;border-radius:14px;
+  box-shadow:0 18px 38px rgba(0,0,0,.42),inset 0 0 0 3px rgba(255,244,214,.55);
+  padding:20px 42px 18px;font-family:Sora,system-ui,sans-serif;font-weight:800;
+  font-size:clamp(21px,5.6vw,30px);line-height:1.18;letter-spacing:.2px;
+  animation:bnetSignSwing 3.4s ease-in-out 1.25s infinite alternate;transform-origin:50% -72px}
+#bnetBrowserSign .sign-board::before,#bnetBrowserSign .sign-board::after{content:"";position:absolute;top:9px;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff2cf,#8a5a2b 65%,#4a2b10)}
+#bnetBrowserSign .sign-board::before{left:34px}#bnetBrowserSign .sign-board::after{right:34px}
+#bnetBrowserSign .sign-close{position:absolute;top:-17px;right:-13px;width:42px;height:42px;border-radius:50%;
+  border:3px solid #7c4a1d;background:#fff4d6;color:#5b3410;font-size:22px;font-weight:900;line-height:1;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 7px 16px rgba(0,0,0,.32);cursor:pointer}
+#bnetBrowserSign.sign-hide{animation:bnetSignUp .45s ease-in forwards}
+@keyframes bnetSignDrop{0%{transform:translate(-50%,-115%) rotate(-2deg)}62%{transform:translate(-50%,4px) rotate(1.4deg)}82%{transform:translate(-50%,-3px) rotate(-.8deg)}100%{transform:translate(-50%,0) rotate(0)}}
+@keyframes bnetSignSwing{from{transform:rotate(-1.15deg)}to{transform:rotate(1.15deg)}}
+@keyframes bnetSignUp{to{transform:translate(-50%,-118%);opacity:.2}}
+@media (prefers-reduced-motion:reduce){#bnetBrowserSign,#bnetBrowserSign .sign-board{animation:none}#bnetBrowserSign{transform:translate(-50%,0)}}
 </style>
 </head>
 <body>
 <canvas id="xmasSnow" aria-hidden="true"></canvas>
+<!-- placa com cordinhas: so aparece no navegador (nao no app PC/Android) -->
+<div id="bnetBrowserSign" hidden role="alert" aria-label="Baixe a versão de PC ou celular da BNET">
+  <div class="sign-ropes" aria-hidden="true"></div>
+  <div class="sign-board">
+    <button class="sign-close" id="bnetBrowserSignClose" type="button" aria-label="Fechar aviso">×</button>
+    POR FAVOR!!<br>BAIXE A VERSÃO DE PC OU CELULAR!!
+  </div>
+</div>
+
 
 <!-- ======= BOAS-VINDAS / PERFIL ======= -->
 <div class="overlay on" id="welcomeOv" role="dialog" aria-modal="true" aria-label="Criar seu perfil">
@@ -1357,7 +1393,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
     <ol class="helpsteps">
       <li><b>Authentication → Começar → Sign-in method:</b> ative <b>E-mail/senha</b> e, se quiser o botão do Google, ative também <b>Google</b>.</li>
       <li><b>Firestore Database → Criar banco de dados</b> (modo de produção, região São Paulo se der).</li>
-      <li><b>Firestore → Regras:</b> apague o que estiver lá, cole as regras abaixo e clique em <b>Publicar</b>. Elas incluem os <b>grupos com canais</b> (#chat-de-texto, #novidades, #memes — as mensagens de cada canal ficam separadas pelo campo <b>channel</b> na mesma coleção) e a <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz aparece embaixo do canal). Só membros leem/escrevem no grupo, o admin/dono gerencia, e cada um só edita o próprio perfil, os próprios posts e a própria presença. A <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz, com mic/câmera/tela) e o <b>token de entrada do canal</b> (só membro entra na chamada) moram na subcoleção <b>voicePresence</b> do grupo. As regras novas também liberam <b>amigos e conversas privadas</b>: <b>friendCodes</b> (código de amigo), <b>users/{uid}/friends</b> e <b>dmReads</b>, e <b>dms</b> com suas <b>messages</b> (só os dois da conversa leem/escrevem; é lá que mora o estado da ligação privada). Por isso <b>estas regras precisam estar publicadas</b> pra presença, amigos, DM e ligação privada funcionarem. <b>Se os grupos derem erro de permissão, é quase sempre porque estas regras novas ainda não foram publicadas.</b></li>
+      <li><b>Firestore → Regras:</b> apague o que estiver lá, cole as regras abaixo e clique em <b>Publicar</b>. Elas incluem os <b>grupos com canais</b> (#chat-de-texto, #novidades, #memes — as mensagens de cada canal ficam separadas pelo campo <b>channel</b> na mesma coleção) e a <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz aparece embaixo do canal). Só membros leem/escrevem no grupo, o admin/dono gerencia, e cada um só edita o próprio perfil, os próprios posts e a própria presença. A <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz, com mic/câmera/tela) e o <b>token de entrada do canal</b> (só membro entra na chamada) moram na subcoleção <b>voicePresence</b> do grupo. As regras novas também liberam <b>amigos e conversas privadas</b>: <b>friendCodes</b> (código de amigo), <b>users/{uid}/friends</b> e <b>dmReads</b>, e <b>dms</b> com suas <b>messages</b> (só os dois da conversa leem/escrevem; é lá que mora o estado da ligação privada). Por isso <b>estas regras precisam estar publicadas</b> pra presença, amigos, DM e ligação privada funcionarem. <b>Se os grupos derem erro de permissão, é quase sempre porque estas regras novas ainda não foram publicadas.</b> Elas também liberam o <b>dono/admin remover alguém do canal de voz</b> (botão 👢 na lista do canal, pra tirar quem ficou preso/bugado ali) e a <b>limpeza automática de presença velha</b> de quem caiu ou fechou o app.</li>
       <li><b>Authentication → Settings → Domínios autorizados:</b> adicione o domínio onde a Rede está publicada (ex.: <b>seuusuario.github.io</b>). Sem isso, o login com Google é bloqueado.</li>
     </ol>
     <pre class="rules" id="rulesText">rules_version = &#x27;2&#x27;;
@@ -1491,11 +1527,26 @@ service cloud.firestore {
           isAdmin(groupId));
       }
 
-      // presença nos canais de voz: quem está em cada canal
+      // presença nos canais de voz: quem está em cada canal.
+      // Cada um escreve a própria; o dono/admin pode marcar kick
+      // (kicked/kickedAt) e apagar a presença de outro (tirar quem
+      // ficou preso no canal); qualquer membro pode apagar presença
+      // velha (&gt;90s sem heartbeat = fantasma de quem caiu/fechou).
       match /voicePresence/{uid} {
         allow read: if isMember(groupId);
-        allow create, update, delete: if isMember(groupId)
+        allow create: if isMember(groupId)
           &amp;&amp; request.auth.uid == uid;
+        allow update: if isMember(groupId) &amp;&amp; (
+          request.auth.uid == uid ||
+          (isAdmin(groupId)
+            &amp;&amp; request.resource.data.diff(resource.data)
+                 .affectedKeys().hasOnly([&#x27;kicked&#x27;, &#x27;kickedAt&#x27;])
+            &amp;&amp; request.resource.data.kicked == true));
+        allow delete: if isMember(groupId) &amp;&amp; (
+          request.auth.uid == uid ||
+          isAdmin(groupId) ||
+          (resource.data.time is number
+            &amp;&amp; resource.data.time &lt; request.time.toMillis() - 90000));
       }
     }
     match /groupInvites/{code} {
@@ -1518,7 +1569,7 @@ service cloud.firestore {
   </div>
 </div>
 
-<!-- seletor de minigames da chamada (por enquanto so pintar junto) -->
+<!-- seletor de minigames da chamada: por enquanto so Pintar junto; Quem e/Serrados/Desenhadivinha guardados (ocultos) -->
 <div id="gamesOv" class="paintov" role="dialog" aria-modal="true" aria-label="Minigames da chamada">
   <div class="paintbox" style="width:min(460px,100%)">
     <div class="painthead">
@@ -1529,15 +1580,15 @@ service cloud.firestore {
       🎨 Pintar junto<br>
       <small style="font-weight:600;opacity:.85">Quadro compartilhado: todo mundo no canal pinta e apaga junto, em tempo real.</small>
     </button>
-    <button class="btn" id="gameQuem" type="button" style="width:100%;text-align:left;padding:14px;margin-top:10px">
+    <button class="btn" id="gameQuem" type="button" style="display:none;width:100%;text-align:left;padding:14px;margin-top:10px">
       🕵️ Quem é?<br>
       <small style="font-weight:600;opacity:.85">Sorteia um nome da call: “fulano é…” — cada um completa em 15s, vota na melhor resposta (não vale a sua) e o ganhador é anunciado com a frase.</small>
     </button>
-    <button class="btn" id="gameSerrados" type="button" style="width:100%;text-align:left;padding:14px;margin-top:10px">
+    <button class="btn" id="gameSerrados" type="button" style="display:none;width:100%;text-align:left;padding:14px;margin-top:10px">
       🪚 Serrados<br>
       <small style="font-weight:600;opacity:.85">2 players viram bolas com uma serra girando. Clica pra inverter o sentido, DASH pra avançar onde a serra mira. Encostou a serra no outro, matou!</small>
     </button>
-    <button class="btn" id="gameDesenha" type="button" style="width:100%;text-align:left;padding:14px;margin-top:10px">
+    <button class="btn" id="gameDesenha" type="button" style="display:none;width:100%;text-align:left;padding:14px;margin-top:10px">
       ✏️ Desenhadivinha<br>
       <small style="font-weight:600;opacity:.85">Sala de espera com rei: 20s pra entitular, 1min30 pra desenhar, a galera chuta o que é e no final revela tudo.</small>
     </button>
@@ -1649,14 +1700,14 @@ service cloud.firestore {
 
 <!-- popup flutuante da chamada (arrastável; clicar abre o painel da chamada) -->
 <div id="callFloat" class="callfloat" hidden role="group" aria-label="Chamada em andamento">
-  <button class="cf-main" id="callFloatMain" type="button" aria-label="Abrir o painel da chamada">
-    <span class="cf-avs" id="callFloatAvs"></span>
+  <div class="cf-head">
     <span class="cf-texts"><span class="cf-title" id="callFloatTitle">Chamada</span><br><span class="cf-sub" id="callFloatSub"></span></span>
-  </button>
+    <button class="cf-act min" id="callFloatClose" type="button" aria-label="Fechar o popup (continua na chamada)" title="Fechar o popup — você continua na chamada">×</button>
+  </div>
+  <button class="cf-grid" id="callFloatMain" type="button" aria-label="Abrir o painel da chamada"><span id="callFloatGrid" style="display:contents"></span></button>
   <div class="cf-acts">
     <button class="cf-act" id="callFloatMute" type="button" aria-label="Mutar ou desmutar"></button>
     <button class="cf-act hang" id="callFloatHang" type="button" aria-label="Sair da chamada"></button>
-    <button class="cf-act min" id="callFloatClose" type="button" aria-label="Fechar o popup (continua na chamada)" title="Fechar o popup — você continua na chamada">×</button>
   </div>
 </div>
 
@@ -1727,14 +1778,45 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.9";
+const BNET_VERSION = "2026-12-24.16";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
+/* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
+   ficam no código, mas fora do seletor e sem abrir nem por mensagem de
+   versão antiga. Pra reativar: trocar pra true e tirar o display:none
+   dos botões no seletor. Pintar junto continua ativo. */
+const MINIGAMES_GUARDADOS_ATIVOS = false;
 try{
   const vi = document.querySelector("#bnetVersionInfo");
   if(vi) vi.textContent = "Versão " + BNET_VERSION + " · atualizado em " + BNET_UPDATED;
   const rb = document.querySelector("#bnetReloadBtn");
   if(rb) rb.onclick = ()=>{ location.replace(location.href.split("?")[0].split("#")[0] + "?v=" + Date.now()); };
 }catch(e){}
+/* Navegador x app: o programa de PC (Electron) se identifica no
+   user-agent; o Android expoe a ponte Capacitor/BnetScreen. Fora
+   disso e navegador comum (inclusive navegador dentro de outro app),
+   onde microfone/WebRTC dependem de permissao e podem ser bloqueados. */
+function bnetIsNativeApp(){
+  try{
+    if(/Electron/i.test(navigator.userAgent || "")) return true;
+    const cap = window.Capacitor;
+    if(cap && ((typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) ||
+       (cap.Plugins && (cap.Plugins.BnetScreen || cap.Plugins.LocalNotifications)))) return true;
+  }catch(e){}
+  return false;
+}
+function bnetIsBrowser(){ return !bnetIsNativeApp(); }
+(function showBrowserSign(){
+  const sign = document.querySelector("#bnetBrowserSign");
+  if(!sign || !bnetIsBrowser()) return;
+  try{ if(sessionStorage.getItem("bnet-browser-sign-closed") === "1") return; }catch(e){}
+  sign.hidden = false;
+  const close = document.querySelector("#bnetBrowserSignClose");
+  if(close) close.onclick = ()=>{
+    try{ sessionStorage.setItem("bnet-browser-sign-closed", "1"); }catch(e){}
+    sign.classList.add("sign-hide");
+    setTimeout(()=>{ sign.hidden = true; }, 480);
+  };
+})();
 let restoreMutedAfterRejoin = false;
 let shareWithAudio = true; /* transmitir som junto com a tela (toggle) */
 try{ shareWithAudio = localStorage.getItem("bnet-share-audio") !== "0"; }catch(e){}
@@ -1745,6 +1827,18 @@ let audioCtx = null;
 let roomKind = "sala", roomGroupId = "", roomGroupName = "";
 let pendingGroupObj = null, pendingGroupAction = undefined, groupJoining = false, groupRoomAttempts = 0;
 let groupHostSeen = false, groupTokenRetried = false, groupForceFreshToken = false, presenceWriteWarned = false;
+/* Entrada no canal com prazo total: nunca spinner eterno. Etapa atual
+   (sinalizacao/conectando/aguardando/abrindo) vira a causa no erro. */
+let groupJoinDeadline = 0, groupJoinStage = "", micErrorMsg = "";
+function groupJoinExpired(){ return !!(groupJoinDeadline && Date.now() > groupJoinDeadline); }
+function groupJoinTimeoutMsg(){
+  if(groupJoinStage === "conectando")
+    return "Não consegui fechar a conexão com quem está no canal em 45s (rede/NAT), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, troca de rede (Wi-Fi/4G) ou pede pra quem está lá sair e entrar de novo pra reabrir o canal.";
+  if(groupJoinStage === "aguardando")
+    return "Quem está no canal não respondeu em 45s. Toca em tentar de novo; se continuar, pede pra quem está lá sair e entrar de novo pra reabrir o canal.";
+  return "O servidor de chamadas não respondeu em 45s. No navegador, extensão, VPN ou firewall pode bloquear a conexão — toca em tentar de novo, troca de rede ou usa o app de PC/celular.";
+}
+let groupTokenCandidates = [], groupTokenIdx = 0, groupTokenDenied = false;
 let cfSpawned = false, cfPos = null, lastNonCallView = "feed"; /* popup da chamada: local, spawna pelo botao de janela */
 let myGroups = [], unsubGroups = null, unsubGroupReads = null, groupReads = {};
 let groupsLoaded = false, groupsErrorShown = false, joinGroupDraft = "";
@@ -2292,6 +2386,20 @@ const VOICE_CHANNELS = [1,2,3,4,5]; // 🔊 Voz 1 … 🔊 Voz 5, cada um com su
 let currentTextChannel = "chat-de-texto";
 let roomVoiceChan = 1, pendingVoiceChan = 1;
 let voicePresence = { gid:"", map:{} }, unsubVoicePresence = null, presenceKey = "", voicePresenceTimer = null, presenceSig = "";
+/* Presenca fantasma: heartbeat de 20s, some da lista com 60s sem sinal
+   e o documento velho (>90s) e apagado por quem estiver olhando o grupo
+   (as regras so deixam apagar presenca alheia se ela estiver velha ou
+   se quem apaga for o dono/admin — kick). */
+const PRESENCE_TTL_MS = 120000, PRESENCE_GHOST_MS = 180000;
+/* Presenca e POR APARELHO/SESSAO, nao por conta: o documento continua
+   voicePresence/{uid} (as regras antigas so deixam escrever no doc do
+   proprio uid), mas cada aparelho escreve sua sessao dentro dele em
+   sessions{}. Antes era 1 presenca por conta e a lista escondia o
+   proprio uid: a mesma conta no navegador e no PC/celular nunca se
+   via em call, um aparelho sobrescrevia o outro e o token do canal
+   do outro aparelho era descartado como "minha presenca velha". */
+const presenceSessionId = uid() + uid();
+let presenceSince = 0, ghostCleanupAt = {};
 /* Estado de midia de cada pessoa (mic/camera/tela) — viaja na presenca,
    na lista de membros e nas mensagens media-state do canal de dados. */
 function sanitizeMediaState(st){
@@ -2309,6 +2417,52 @@ function closeVoicePresence(){
 /* Presenca mora SO na subcolecao voicePresence do grupo, que as regras do
    Firestore limitam a membros — nada de grupo/canal no perfil users/{uid},
    que qualquer conta logada consegue ler. */
+function presenceTimeMs(v){
+  const t = v && v.timeSrv;
+  if(t && typeof t.toMillis === "function"){ const ms = t.toMillis(); if(ms) return ms; }
+  if(t && typeof t.seconds === "number") return t.seconds*1000;
+  return Number(v && v.time) || 0;
+}
+function presenceEntry(uidv, sid, v, profile){
+  return { uid:uidv, sid:sid, channel:Number(v.channel)||0, time:presenceTimeMs(v),
+    host:!!v.host, roomToken:cleanStr(v.roomToken,80), peerId:cleanStr(v.peerId,80),
+    state:sanitizeMediaState({ mic:v.mic, cam:v.cam, screen:v.screen, inCall:v.inCall }),
+    profile:profile };
+}
+/* Um documento por conta, varias sessoes (aparelhos) dentro. Versao
+   antiga escrevia so os campos de cima: vira uma sessao "legacy".
+   Se os campos de cima sao de um aparelho antigo e ja existem
+   sessoes novas, a legacy so entra se for mais fresca que todas
+   (senao ressuscitaria presenca de quem ja saiu). */
+function expandPresenceDoc(uidv, v){
+  v = v || {};
+  const profile = sanitizeProfile({ name:v.name, handle:v.handle, avatar:v.avatar, color:v.color });
+  const entries = [];
+  const sessions = (v.sessions && typeof v.sessions === "object") ? v.sessions : {};
+  Object.entries(sessions).forEach(([sid,sv])=>{
+    if(sv && typeof sv === "object") entries.push(presenceEntry(uidv, sid, sv, profile));
+  });
+  const legacy = presenceEntry(uidv, "legacy:" + cleanStr(v.peerId,80), v, profile);
+  const covered = entries.some(e=> e.peerId && legacy.peerId && e.peerId === legacy.peerId);
+  const maxSession = entries.reduce((m,e)=> Math.max(m,e.time), 0);
+  if(legacy.channel && !covered && (!entries.length || legacy.time > maxSession)) entries.push(legacy);
+  const freshest = entries.slice().sort((a,b)=> b.time-a.time)[0] || legacy;
+  return { channel:freshest.channel, time:freshest.time, host:freshest.host,
+    roomToken:freshest.roomToken, peerId:freshest.peerId,
+    kicked:!!v.kicked, kickedAt:Number(v.kickedAt)||0,
+    state:freshest.state, profile:profile, entries:entries };
+}
+function presenceEntries(gid){
+  if(voicePresence.gid !== gid) return [];
+  const out = [];
+  Object.entries(voicePresence.map).forEach(([uidv,v])=>{
+    (v.entries || []).forEach(e=> out.push(Object.assign({}, e, { kicked:!!v.kicked, kickedAt:v.kickedAt||0 })));
+  });
+  return out;
+}
+function isMyPresenceEntry(e){
+  return e.sid === presenceSessionId || (!!myPeerId && e.peerId === myPeerId && fbUser && e.uid === fbUser.uid);
+}
 function subscribeVoicePresence(gid){
   if(!gid) return;
   if(voicePresence.gid === gid && unsubVoicePresence) return;
@@ -2318,13 +2472,25 @@ function subscribeVoicePresence(gid){
   unsubVoicePresence = FB.onSnapshot(FB.collection(fbDb, "groups", gid, "voicePresence"), snap=>{
     if(voicePresence.gid !== gid) return;
     const map = {};
-    snap.docs.forEach(d=>{ const v = d.data() || {};
-      map[d.id] = { channel:Number(v.channel)||0, time:Number(v.time)||0, host:!!v.host, roomToken:cleanStr(v.roomToken,80),
-        state:sanitizeMediaState({ mic:v.mic, cam:v.cam, screen:v.screen, inCall:v.inCall }),
-        profile:sanitizeProfile({ name:v.name, handle:v.handle, avatar:v.avatar, color:v.color }) };
+    snap.docs.forEach(d=>{
+      /* serverTimestamps estimate: frescor pelo relogio do SERVIDOR,
+         nao do aparelho — navegador/PC com relogio errado nao nasce
+         expirado nem vira fantasma eterno */
+      let v = {};
+      try{ v = d.data({ serverTimestamps:"estimate" }) || {}; }catch(e){ v = d.data() || {}; }
+      map[d.id] = expandPresenceDoc(d.id, v);
     });
     voicePresence.map = map;
-    const sig = JSON.stringify(Object.entries(map).map(([u,v])=>[u,v.channel,v.state.mic,v.state.cam,v.state.screen]).sort());
+    /* kick do dono/admin: minha presenca marcada depois que entrei =
+       fui removido do canal; saio na hora, com aviso. Kick velho
+       (de uma entrada anterior) so limpa a marca e segue o jogo. */
+    const mine = fbUser ? map[fbUser.uid] : null;
+    if(mine && mine.kicked && roomState === "on" && roomKind === "grupo" && roomGroupId === gid){
+      if(mine.kickedAt > presenceSince){ leaveRoom(true); return; }
+      writeVoicePresence(true);
+    }
+    cleanupGhostPresence(gid, map);
+    const sig = JSON.stringify(presenceEntries(gid).map(e=>[e.uid,e.sid,e.channel,e.state.mic,e.state.cam,e.state.screen,e.kicked?1:0,Date.now()-e.time<PRESENCE_TTL_MS?1:0]).sort());
     if(sig !== presenceSig){ presenceSig = sig; renderSideChannels(); }
   }, e=> console.warn("Presenca de voz (regras do Firestore publicadas?)", e));
 }
@@ -2332,17 +2498,73 @@ function ensureVoicePresenceSub(){
   const gid = sideCtx || currentGroupId || (roomKind === "grupo" ? roomGroupId : "");
   if(gid) subscribeVoicePresence(gid);
 }
-/* Quem esta em cada canal: so a subcolecao do grupo, presenca fresca
-   (<75s) e sem eu mesmo. A foto vem do perfil publico pelo uid. */
-function voicePresenceList(gid, chan){
-  if(voicePresence.gid !== gid) return [];
+/* Apaga documento de presenca velho (fantasma de quem fechou o app /
+   caiu): sem isso ele fica ocupando o canal e o token por minutos.
+   Throttle por grupo; erro de permissao (regras antigas) e silencioso. */
+function cleanupGhostPresence(gid, map){
+  if(!fbUser || !FB || !fbDb) return;
   const now = Date.now();
-  return Object.entries(voicePresence.map)
-    .filter(([uidv,v])=> v.channel === chan && now - v.time < 75000 && !(fbUser && uidv === fbUser.uid))
-    .map(([uidv,v])=>{
-      const u = (typeof cloudUsers !== "undefined" ? cloudUsers : []).find(x=> x.uid === uidv);
-      const profile = u ? sanitizeProfile(u) : v.profile;
-      return { uid:uidv, profile, state:v.state };
+  if(now - (ghostCleanupAt[gid]||0) < 30000) return;
+  ghostCleanupAt[gid] = now;
+  Object.entries(map).forEach(([uidv,v])=>{
+    if(uidv === fbUser.uid) return;
+    /* so apaga se TODAS as sessoes/aparelhos da conta estao velhas:
+       aba do navegador em 2o plano tem heartbeat estrangulado e nao
+       pode ser apagada estando viva na call */
+    const entries = v.entries || [];
+    const stale = entries.length ? entries.every(e=> now - e.time > PRESENCE_GHOST_MS) : now - v.time > PRESENCE_GHOST_MS;
+    const kickedOld = v.kicked && now - v.kickedAt > PRESENCE_GHOST_MS && stale;
+    if(stale || kickedOld)
+      FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", uidv)).catch(()=>{});
+  });
+}
+/* Kick do canal de voz: so o dono/admin do grupo (a BNET nao tem cargo
+   de mod separado; admin = dono). Marca a presenca da pessoa como
+   removida (ela sai na hora se estiver conectada; se for fantasma, o
+   icone some da lista) e avisa pelo canal de dados se eu estiver na
+   mesma call. Nao e banimento: a pessoa pode entrar de novo depois. */
+function kickFromVoice(gid, targetUid, targetName, chan){
+  const g = myGroups.find(x=>x.id===gid);
+  if(!g || !fbUser || !isGroupAdmin(g) || !targetUid || targetUid === fbUser.uid) return;
+  const name = targetName || "essa pessoa";
+  askConfirm("Remover " + name + " do canal?",
+    name + " sai da call agora e o ícone some do canal (bom pra tirar quem ficou preso/bugado ali). Não é banimento: pode entrar de novo depois.",
+    "Remover da call", async ()=>{
+      if(roomState === "on" && roomKind === "grupo" && roomGroupId === gid)
+        broadcast({ type:"kick", gid, chan:chan || roomVoiceChan, targetUid });
+      /* se eu sou o anfitriao, tiro da lista na hora mesmo se o outro
+         lado nao responder (fantasma/versao antiga) */
+      if(isHost && roomState === "on" && roomKind === "grupo" && roomGroupId === gid){
+        const hit = [...members.entries()].find(([,m])=> m.uid === targetUid);
+        if(hit) removeMemberPeer(hit[0], name + " foi removido(a) do canal 👢");
+      }
+      try{
+        await FB.updateDoc(FB.doc(fbDb, "groups", gid, "voicePresence", targetUid),
+          { kicked:true, kickedAt:Date.now() });
+        toast(name + " removido(a) do canal 👢");
+      }catch(e){
+        try{
+          await FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", targetUid));
+          toast(name + " removido(a) do canal 👢");
+        }catch(e2){
+          console.warn("Kick presenca", e2);
+          toast("Não consegui remover do canal: as regras novas do Firestore ainda não estão publicadas (o passo a passo está em Ajuda / configurar Firebase).", true);
+        }
+      }
+      renderSideChannels();
+    });
+}
+/* Quem esta em cada canal: so a subcolecao do grupo, presenca fresca
+   (<60s, heartbeat de 20s), sem eu mesmo e sem quem foi removido.
+   A foto vem do perfil publico pelo uid. */
+function voicePresenceList(gid, chan){
+  const now = Date.now();
+  return presenceEntries(gid)
+    .filter(e=> e.channel === chan && !e.kicked && now - e.time < PRESENCE_TTL_MS && !isMyPresenceEntry(e))
+    .map(e=>{
+      const u = (typeof cloudUsers !== "undefined" ? cloudUsers : []).find(x=> x.uid === e.uid);
+      const profile = u ? sanitizeProfile(u) : e.profile;
+      return { uid:e.uid, sid:e.sid, profile, state:e.state };
     })
     .sort((a,b)=> a.profile.name.localeCompare(b.profile.name));
 }
@@ -2355,28 +2577,56 @@ function refreshPresenceUI(){
   if(sig !== lastPresenceSig){ lastPresenceSig = sig; renderSideChannels(); }
 }
 /* Presenca fantasma expira sozinha na tela, mesmo sem snapshot novo. */
-setInterval(refreshPresenceUI, 15000);
-function writeVoicePresence(){
+setInterval(refreshPresenceUI, 10000);
+function writeVoicePresence(clearKick){
   if(!presenceKey || !fbUser || !FB || !fbDb || !me) return;
   const parts = presenceKey.split(":"), gid = parts[0], chan = Number(parts[1]);
   const st = myMediaState(), now = Date.now();
-  FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), {
-    channel:chan, name:me.name, handle:me.handle, avatar:me.avatar, color:me.color,
-    mic:st.mic, cam:st.cam, screen:st.screen, inCall:st.inCall, time:now,
-    host: !!isHost, roomToken: isHost ? roomToken : ""
-  }).then(()=>{ presenceWriteWarned = false; }).catch(e=>{
+  /* peerId na presenca: liga meu uid (autenticado pelas regras, so eu
+     escrevo minha presenca) ao meu peer da call — e assim que o
+     anfitriao confere que um kick veio mesmo do dono/admin.
+     merge:true pra nao apagar a marca de kick antes de eu ver ela. */
+  const sess = {
+    channel:chan, mic:st.mic, cam:st.cam, screen:st.screen, inCall:st.inCall, time:now,
+    host: !!isHost, roomToken: isHost ? roomToken : "", peerId: myPeerId || ""
+  };
+  try{ sess.timeSrv = FB.serverTimestamp(); }catch(e){}
+  const docData = Object.assign({
+    name:me.name, handle:me.handle, avatar:me.avatar, color:me.color,
+    sessions: { [presenceSessionId]: sess }
+  }, sess);
+  if(clearKick){ docData.kicked = false; docData.kickedAt = 0; }
+  FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), docData, { merge:true }).then(()=>{ presenceWriteWarned = false; }).catch(e=>{
     console.warn("Presenca de voz (regras publicadas?)", e);
     /* sem presença publicada o amigo não lê o token do canal e NÃO entra:
        quem abriu o canal precisa saber na hora, não só no console */
     if(isHost && roomState === "on" && roomKind === "grupo" && !presenceWriteWarned){
       presenceWriteWarned = true;
-      toast("⚠️ Não consegui publicar sua presença neste canal — seus amigos podem não conseguir entrar. Confere se as regras do Firestore estão publicadas (Ajuda / configurar Firebase).", true);
+      toast("⚠️ Não consegui publicar sua presença neste canal — seus amigos podem não conseguir entrar. Confere sua internet e sai/entra no canal de novo.", true);
     }
   });
 }
 function clearVoicePresence(gid){
   if(!fbUser || !FB || !fbDb || !gid) return;
-  FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid)).catch(()=>{});
+  const ref = FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid);
+  /* sai so a MINHA sessao/aparelho: apagar o documento inteiro
+     derrubava a presenca (e o token) da mesma conta no outro
+     aparelho (navegador x PC x celular) */
+  const mine = voicePresence.gid === gid ? voicePresence.map[fbUser.uid] : null;
+  const others = mine ? (mine.entries||[]).filter(e=> e.sid !== presenceSessionId && Date.now()-e.time < PRESENCE_TTL_MS) : [];
+  if(!others.length && mine){ FB.deleteDoc(ref).catch(()=>{}); return; }
+  const patch = {};
+  try{ patch["sessions." + presenceSessionId] = FB.deleteField(); }catch(e){}
+  const top = others.slice().sort((a,b)=> b.time-a.time)[0];
+  if(top){
+    /* promove o outro aparelho pros campos de cima (versao antiga le) */
+    Object.assign(patch, { channel:top.channel, mic:top.state.mic, cam:top.state.cam,
+      screen:top.state.screen, inCall:top.state.inCall, time:top.time,
+      host:top.host, roomToken:top.roomToken, peerId:top.peerId });
+  }else{
+    Object.assign(patch, { channel:0, time:0, host:false, roomToken:"", peerId:"" });
+  }
+  FB.updateDoc(ref, patch).catch(()=>{ FB.deleteDoc(ref).catch(()=>{}); });
 }
 function syncVoicePresence(force){
   const inChan = roomState === "on" && roomKind === "grupo" && roomGroupId;
@@ -2388,11 +2638,12 @@ function syncVoicePresence(force){
   }
   const prev = presenceKey;
   presenceKey = key;
+  if(key) presenceSince = Date.now();
   clearInterval(voicePresenceTimer); voicePresenceTimer = null;
   if(prev && prev !== key) clearVoicePresence(prev.split(":")[0]);
   if(key){
     writeVoicePresence();
-    /* heartbeat de 20s; presenca vale 75s (aba em segundo plano atrasa timer) */
+    /* heartbeat de 20s; presenca vale 120s na lista (aba em 2o plano) */
     voicePresenceTimer = setInterval(writeVoicePresence, 20000);
   }
   ensureVoicePresenceSub();
@@ -2401,10 +2652,7 @@ document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && presenceKey) writeVoicePresence();
 });
 window.addEventListener("beforeunload", ()=>{
-  if(presenceKey && fbUser && FB && fbDb){
-    const gid = presenceKey.split(":")[0];
-    try{ FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid)); }catch(e){}
-  }
+  if(presenceKey) clearVoicePresence(presenceKey.split(":")[0]);
 });
 
 function buildNav(){
@@ -2449,23 +2697,32 @@ function renderSideChannels(){
           (here
             ? '<div class="voicemembers">' + [...members.entries()].map(([pid,m])=>{
                 const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
+                const kickBtn = (isGroupAdmin(g) && !m.self && m.uid && m.uid !== g.ownerUid)
+                  ? '<button class="kickbtn" type="button" data-kickuid="'+esc(m.uid)+'" data-kickname="'+esc(m.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (só dono/admin)" aria-label="Remover '+esc(m.profile.name)+' do canal">👢</button>' : "";
                 return '<div class="voicemember" data-vmember="'+esc(pid)+'">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
                 (st.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                 (st.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
-                (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>";
+                (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + kickBtn + "</div>";
               }).join("") + "</div>"
             : (voicePresenceList(g.id, n).length
-                ? '<div class="voicemembers">' + voicePresenceList(g.id, n).map(p=>
-                    '<div class="voicemember">' + avatarHTML(p.profile) + '<span class="nm">'+esc(p.profile.name)+'</span>' +
+                ? '<div class="voicemembers">' + voicePresenceList(g.id, n).map(p=>{
+                    const kickBtn = (isGroupAdmin(g) && fbUser && p.uid !== fbUser.uid && p.uid !== g.ownerUid)
+                      ? '<button class="kickbtn" type="button" data-kickuid="'+esc(p.uid)+'" data-kickname="'+esc(p.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (só dono/admin)" aria-label="Remover '+esc(p.profile.name)+' do canal">👢</button>' : "";
+                    return '<div class="voicemember">' + avatarHTML(p.profile) + '<span class="nm">'+esc(p.profile.name)+'</span>' +
                     (p.state.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                     (p.state.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
-                    (!p.state.mic ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>").join("") + "</div>"
+                    (!p.state.mic ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + kickBtn + "</div>";
+                  }).join("") + "</div>"
                 : "")) +
           "</div>";
       }).join("") +
       groupsList;
     $("#chanHead").onclick = ()=> openGroupSettings(g.id);
     box.querySelectorAll("[data-textchan]").forEach(b=> b.onclick = ()=> openGroupChannel(g.id, b.dataset.textchan));
+    box.querySelectorAll("[data-kickuid]").forEach(b=> b.onclick = e=>{
+      e.stopPropagation();
+      kickFromVoice(g.id, b.dataset.kickuid, b.dataset.kickname, Number(b.dataset.kickchan) || 1);
+    });
     box.querySelectorAll("[data-voicechan]").forEach(b=> b.onclick = e=>{
       const vid = e.target.closest("[data-voicevideo]"), scr = e.target.closest("[data-voicescreen]");
       enterGroupRoom(g, vid ? "video" : scr ? "screen" : "voice", Number(b.dataset.voicechan));
@@ -2806,6 +3063,13 @@ function prewarmMedia(video){
 function renderCallStatus(){
   const box = $("#callStatus"); if(!box) return;
   const dmRinging = roomKind==="dm" && roomState==="on" && members.size<=1 && dmCall && dmCall.role==="caller" && dmCall.status==="ringing";
+  if(roomState==="on" && !inCall && micErrorMsg){
+    box.className = "callstatus on err";
+    box.innerHTML = esc(micErrorMsg) + '<div class="row">' +
+      '<button class="btn small" type="button" id="micRetryBtn">Tentar de novo</button></div>';
+    const mb=$("#micRetryBtn"); if(mb) mb.onclick=()=> startCall(null, false);
+    return;
+  }
   if(roomState==="wait" || roomState==="err" || dmRinging){
     box.className = "callstatus on" + (roomState==="err" ? " err" : "");
     const msg = roomState==="err" ? (roomErrMsg || "Não consegui entrar na chamada.")
@@ -2871,12 +3135,15 @@ function setRoomState(s, msg){
   renderRoom(); renderFeed(); renderChat();
   if(typeof refreshCallFloat === "function") refreshCallFloat();
 }
-function newPeer(id){
+function newPeer(id, relayOnly){
   if(typeof Peer === "undefined"){
     setRoomState("err", "A biblioteca de conexão não carregou. Recarrega a página e tenta de novo.");
     return null;
   }
-  const p = new Peer(id, { config: ICE, debug: 0 });
+  /* relayOnly: forca tudo pelo TURN (tentativa avancada quando o caminho
+     direto/UDP do navegador esta quebrado por NAT, VPN ou firewall) */
+  const cfg = relayOnly ? Object.assign({}, ICE, { iceTransportPolicy:"relay" }) : ICE;
+  const p = new Peer(id, { config: cfg, debug: 0 });
   p.on("call", onIncomingCall);
   p.on("error", err=>{
     console.warn("Peer error", err && err.type, err);
@@ -2910,7 +3177,7 @@ function newPeer(id){
       /* servidor de sinalizacao piscou (comum no 4G): refaz a entrada
          com calma em vez de jogar "erro de internet" na cara do amigo */
       clearTimeout(watchdog);
-      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 5){
+      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 5 && !groupJoinExpired()){
         setRoomWaitMsg("O servidor de chamadas piscou — tentando de novo…");
         const att = groupRoomAttempts;
         setTimeout(()=>{ if(roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att){
@@ -2988,7 +3255,7 @@ function createRoom(){
   peer.on("open", id=>{
     clearTimeout(watchdog); pendingCreate = false;
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
     syncVoicePresence(true); /* publica presenca + token do canal pros membros */
     toast("Sala " + roomCode + " criada! Manda o código pros amigos.");
@@ -3017,7 +3284,7 @@ function joinRoom(code){
     myPeerId = id;
     hostConn = peer.connect(hostIdFor(code), { reliable:true, metadata:{ profile:publicProfile() } });
     hostConn.on("open", ()=>{
-      hostConn.send({ type:"hello", profile:publicProfile(), state:myMediaState() });
+      hostConn.send({ type:"hello", profile:publicProfile(), uid:fbUser ? fbUser.uid : "", state:myMediaState() });
     });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
@@ -3030,7 +3297,8 @@ function joinRoom(code){
     hostConn.on("error", ()=>{});
   });
 }
-function leaveRoom(){
+function leaveRoom(kicked){
+  micErrorMsg = "";
   const wasDm = roomKind==="dm", dmId = roomGroupId, dmUid = dmCall ? dmCall.otherUid : currentDmUid;
   intentionalLeave = true;
   if(wasDm && dmCall){
@@ -3040,7 +3308,13 @@ function leaveRoom(){
       updateDmCall(dmCall.dmId, Object.assign({}, dm.call, { status: dmCall.status==="ringing" && dmCall.role==="caller" ? "cancelled" : "ended", updatedAt:Date.now() }));
     dmCall = null;
   }
-  if(roomState==="on"){ broadcast({type:"leave"}); }
+  if(roomState==="on"){
+    /* dono saindo para a musica secreta pra todo mundo; quem sai
+       tambem nao continua ouvindo fora da call */
+    try{ if(secretMusic && isRoomGroupOwner()) broadcast({ type:"secret-music", action:"stop" }); }catch(e){}
+    broadcast({type:"leave"});
+  }
+  try{ stopSecretMusic(true); }catch(e){}
   stopScreenShare(true); endCall(true);
   cleanupPeer(); members.clear(); roomCode = "";
   roomKind = "sala"; roomGroupId = ""; roomGroupName = "";
@@ -3048,9 +3322,64 @@ function leaveRoom(){
   mediaWarmPromise = null;
   setRoomState("off");
   intentionalLeave = false;
-  toast(wasDm ? "Ligação encerrada." : "Você saiu do canal de voz.");
+  toast(kicked ? "Você foi removido(a) do canal pelo dono/admin do grupo 👢" : wasDm ? "Ligação encerrada." : "Você saiu do canal de voz.");
   renderAll(); renderGroupDetail();
   if(wasDm && dmUid && fbUser){ currentDmId = dmId; currentDmUid = dmUid; renderDmHead(); subscribeDmMessages(dmId); showView("dm"); }
+}
+/* Tira um peer da lista da call (fantasma sem pong ou kick): fecha a
+   conexao dele e avisa o resto. So o anfitriao chama. */
+function removeMemberPeer(pid, msg){
+  const m = members.get(pid);
+  const c = guestConns.get(pid);
+  guestConns.delete(pid);
+  if(c){ try{ c.close(); }catch(e){} }
+  if(members.delete(pid)){
+    if(msg) toast(msg);
+    else if(m) toast(m.profile.name + " saiu da sala.");
+    broadcastMembers(); renderAll();
+  }
+  closeCallWith(pid); renderRemoteScreen();
+}
+/* Fantasma DENTRO da call: quem fechou o app/caiu sem avisar continua
+   na lista do anfitriao ate o ICE desistir (minutos). O anfitriao manda
+   ping a cada 15s; quem respondeu pong alguma vez e parou de responder
+   por 50s sai da lista. Versao antiga (nunca responde pong) nao e
+   derrubada por isso — so pelo fechamento normal da conexao. */
+setInterval(()=>{
+  if(!isHost || roomState !== "on") return;
+  const now = Date.now();
+  guestConns.forEach((c,pid)=>{ if(members.has(pid) && c.open){ try{ c.send({ type:"ping", t:now }); }catch(e){} } });
+  [...members.entries()].forEach(([pid,m])=>{
+    if(m.self || !m.pongSeen) return;
+    if(now - (m.lastSeen || 0) > 50000) removeMemberPeer(pid);
+  });
+}, 15000);
+/* Kick pelo canal de dados: so vale se veio do dono/admin de verdade.
+   A prova e a presenca no Firestore: so o dono escreve a propria
+   presenca, e nela vai o peerId dele — kick de outro peer e ignorado. */
+function kickSenderIsOwner(d){
+  const g = myGroups.find(x=>x.id===roomGroupId);
+  if(!g || roomKind !== "grupo" || d.gid !== roomGroupId) return false;
+  if(voicePresence.gid !== roomGroupId) return false;
+  const owner = voicePresence.map[g.ownerUid];
+  /* dono pode estar em mais de um aparelho: qualquer sessao dele vale */
+  return !!(owner && (owner.entries||[]).some(e=> e.peerId && e.peerId === d._from && Date.now() - e.time < 180000));
+}
+function handleKick(d, fromPeer){
+  if(roomKind !== "grupo" || roomState !== "on" || d.gid !== roomGroupId) return;
+  if(!kickSenderIsOwner(d)) return;
+  if(isHost){
+    /* dono e convidado: eu (anfitriao) tiro o alvo e repasso o aviso */
+    const hit = [...members.entries()].find(([,m])=> m.uid && m.uid === d.targetUid);
+    if(hit){
+      const c = guestConns.get(hit[0]);
+      if(c && c.open){ try{ c.send(d); }catch(e){} }
+      setTimeout(()=> removeMemberPeer(hit[0], hit[1].profile.name + " foi removido(a) do canal 👢"), 400);
+    }
+    return;
+  }
+  if(fbUser && d.targetUid === fbUser.uid && (!d.chan || Number(d.chan) === roomVoiceChan))
+    leaveRoom(true);
 }
 function setupGuestConn(conn){
   conn.on("open", ()=>{});
@@ -3068,7 +3397,7 @@ function setupGuestConn(conn){
   guestConns.set(conn.peer, conn);
 }
 function memberListPayload(){
-  return [...members.entries()].map(([peerId,m])=>({ peerId, profile:m.profile,
+  return [...members.entries()].map(([peerId,m])=>({ peerId, profile:m.profile, uid:m.uid || "",
     state: m.self ? myMediaState() : sanitizeMediaState(m.state) }));
 }
 function broadcastMediaState(){
@@ -3094,6 +3423,13 @@ function broadcast(data){
 }
 function handleData(d, fromPeer, conn){
   if(!d || typeof d !== "object") return;
+  if(d.type === "ping"){ if(!isHost && hostConn && hostConn.open){ try{ hostConn.send({ type:"pong" }); }catch(e){} } return; }
+  if(d.type === "pong"){
+    if(isHost){ const m = members.get(fromPeer); if(m){ m.lastSeen = Date.now(); m.pongSeen = true; } }
+    return;
+  }
+  if(d.type === "kick"){ handleKick(d, fromPeer); return; }
+  if(isHost && fromPeer !== "host"){ const m = members.get(fromPeer); if(m) m.lastSeen = Date.now(); }
   /* host: recebe de convidado, redistribui pros outros */
   if(isHost && fromPeer !== "host" && d.type !== "hello" && !members.has(fromPeer)) return;
   if(isHost && fromPeer !== "host" && d.type !== "hello"){
@@ -3109,11 +3445,12 @@ function handleData(d, fromPeer, conn){
       if(!isHost) return;
       if((roomKind==="grupo" || roomKind==="dm") && roomToken && d.token !== roomToken){
         /* sem o token que so membro le no Firestore: nao entra no canal */
+        syncVoicePresence(true); /* republica token atual pra ele buscar fresco */
         if(conn){ try{ conn.send({ type:"join-denied" }); }catch(e){} setTimeout(()=>{ try{ conn.close(); }catch(e){} }, 350); }
         return;
       }
       d.profile = sanitizeProfile(d.profile);
-      members.set(fromPeer, { profile:d.profile, self:false, state:sanitizeMediaState(d.state) });
+      members.set(fromPeer, { profile:d.profile, self:false, uid:cleanStr(d.uid,64), lastSeen:Date.now(), state:sanitizeMediaState(d.state) });
       if(conn) try{ conn.send({ type:"welcome", members:memberListPayload(), posts, chat, token:roomToken }); }catch(e){}
       broadcastMembers(); renderAll();
       toast(roomKind==="dm" ? d.profile.name + " atendeu! 📞" : d.profile.name + " entrou no canal 🔊 Voz " + roomVoiceChan + "! 🎉"); beep(1175,.18);
@@ -3128,11 +3465,13 @@ function handleData(d, fromPeer, conn){
     }
     case "join-denied": {
       clearTimeout(watchdog);
-      if(roomKind === "grupo" && pendingGroupObj && !groupTokenRetried && groupRoomAttempts < 4){
-        /* token velho/girado (quem abriu reabriu o canal): busca o token
-           fresco no Firestore e tenta entrar de novo, sem erro na tela */
+      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 6 && !groupJoinExpired()){
+        /* token velho (presenca de anfitriao anterior / canal reaberto):
+           tenta o proximo candidato; acabaram, busca fresco no Firestore.
+           Sem erro na tela enquanto houver tentativa. */
+        if(groupTokenIdx + 1 < groupTokenCandidates.length) groupTokenIdx++;
+        else { groupTokenCandidates = []; groupTokenIdx = 0; groupForceFreshToken = true; }
         groupTokenRetried = true;
-        groupForceFreshToken = true;
         setRoomWaitMsg("Entrando no canal 🔊 Voz " + pendingVoiceChan + "… confirmando sua entrada");
         const att = groupRoomAttempts;
         setTimeout(()=>{ if(roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att) tryJoinGroupRoom(); }, 900);
@@ -3141,7 +3480,9 @@ function handleData(d, fromPeer, conn){
       groupJoining = false;
       setRoomState("err", roomKind==="dm"
         ? "A ligação recusou a entrada (token velho). Pede pra ligarem de novo."
-        : "O canal recusou sua entrada: não consegui ler o token do canal no Firestore. Recarrega a página (pra pegar a BNET nova) e confere se as regras do Firestore estão publicadas — o passo a passo está em Ajuda / configurar Firebase.");
+        : groupTokenDenied
+          ? "Não consegui confirmar que você é membro deste grupo pra entrar no canal. Sai e entra na conta de novo, ou pede pro dono te adicionar de novo."
+          : "Quem está no canal não aceitou a entrada (a chave do canal mudou no meio do caminho). Toca em tentar de novo — se continuar, quem está lá sai e entra de novo pra reabrir o canal.");
       renderCallStatus();
       cleanupPeer();
       break;
@@ -3149,7 +3490,7 @@ function handleData(d, fromPeer, conn){
     case "welcome": {
       if(joinToken && d.token !== joinToken){ try{ if(hostConn) hostConn.close(); }catch(e){} return; }
       clearTimeout(watchdog);
-      members = new Map((d.members||[]).map(m=>[cleanId(m.peerId), { profile:sanitizeProfile(m.profile), self:m.peerId===myPeerId, state:sanitizeMediaState(m.state) }]));
+      members = new Map((d.members||[]).map(m=>[cleanId(m.peerId), { profile:sanitizeProfile(m.profile), self:m.peerId===myPeerId, uid:cleanStr(m.uid,64), state:sanitizeMediaState(m.state) }]));
       (d.posts||[]).map(sanitizePost).filter(Boolean).forEach(p=>{ if(!posts.some(x=>x.id===p.id)) posts.push(p); });
       posts.sort((a,b)=>b.time-a.time);
       (d.chat||[]).map(sanitizeMsg).filter(Boolean).forEach(m=>{ if(!chat.some(x=>x.id===m.id)) chat.push(m); });
@@ -3164,8 +3505,8 @@ function handleData(d, fromPeer, conn){
     }
     case "members": {
       const before = new Set(members.keys());
-      d.members = (d.members||[]).map(m=>({ peerId:cleanId(m.peerId), profile:sanitizeProfile(m.profile), state:sanitizeMediaState(m.state) }));
-      members = new Map(d.members.map(m=>[m.peerId, { profile:m.profile, self:m.peerId===myPeerId, state:m.state }]));
+      d.members = (d.members||[]).map(m=>({ peerId:cleanId(m.peerId), profile:sanitizeProfile(m.profile), uid:cleanStr(m.uid,64), state:sanitizeMediaState(m.state) }));
+      members = new Map(d.members.map(m=>[m.peerId, { profile:m.profile, self:m.peerId===myPeerId, uid:m.uid || "", state:m.state }]));
       before.forEach(pid=>{ if(!members.has(pid)) closeCallWith(pid); });
       d.members.forEach(m=>{
         if(!before.has(m.peerId) && m.peerId!==myPeerId && roomState==="on"){
@@ -3336,12 +3677,36 @@ function makeDummyVideoTrack(){
     return dummyVideoTrack;
   }catch(e){ return null; }
 }
+/* getUserMedia sem prazo = spinner eterno quando o navegador fica
+   esperando a pessoa clicar em Permitir (ou o prompt nem aparece).
+   12s e desiste com causa clara; se a pessoa permitir depois, a
+   trilha tardia e parada e o botao tentar de novo pega na hora. */
+function gumWithTimeout(constraints, ms){
+  return new Promise((resolve, reject)=>{
+    let done = false;
+    const timer = setTimeout(()=>{
+      if(done) return; done = true;
+      const e = new Error("microfone sem resposta"); e.name = "MicTimeoutError"; reject(e);
+    }, ms || 12000);
+    navigator.mediaDevices.getUserMedia(constraints).then(stream=>{
+      if(done){ stream.getTracks().forEach(t=>t.stop()); return; }
+      done = true; clearTimeout(timer); resolve(stream);
+    }, err=>{
+      if(done) return; done = true; clearTimeout(timer); reject(err);
+    });
+  });
+}
 async function getMedia(video){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    const err = new Error("getUserMedia indisponivel");
+    err.name = window.isSecureContext === false ? "InsecureContextError" : "NotSupportedError";
+    throw err;
+  }
   if(!localStream){
-    try{ await refreshDeviceList(); }catch(e){}
+    try{ await Promise.race([refreshDeviceList(), new Promise(r=>setTimeout(r, 3000))]); }catch(e){}
     if(video){
       try{
-        localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() });
+        localStream = await gumWithTimeout({ audio:audioConstraints(), video:videoConstraints() });
         camOn = true;
         const vt = micTrack();
         if(vt){ vt.enabled = true; watchMicTrack(vt); }
@@ -3350,11 +3715,18 @@ async function getMedia(video){
       }catch(e){
         /* câmera negada/sem câmera não impede entrar só com voz */
         mediaError(e, "câmera");
-        localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false });
+        localStream = await gumWithTimeout({ audio:audioConstraints(), video:false });
         camOn = false;
       }
     }else{
-      localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false });
+      try{
+        localStream = await gumWithTimeout({ audio:audioConstraints(), video:false });
+      }catch(e){
+        /* alguns navegadores recusam processamento/device salvo: tenta o mic puro */
+        if(e && (e.name === "OverconstrainedError" || e.name === "NotFoundError" || e.name === "TypeError"))
+          localStream = await gumWithTimeout({ audio:true, video:false });
+        else throw e;
+      }
       camOn = false;
     }
     const d = makeDummyVideoTrack();
@@ -3375,12 +3747,23 @@ async function getMedia(video){
 }
 function mediaError(e, what){
   console.warn(e);
-  if(e && (e.name==="NotAllowedError" || e.name==="PermissionDeniedError"))
-    toast("Permissão negada pro " + what + ". Libera nas configurações do navegador e tenta de novo.", true);
-  else if(e && e.name==="NotFoundError")
-    toast("Não achei " + what + " neste aparelho.", true);
+  let msg;
+  if(e && e.name==="MicTimeoutError")
+    msg = "O navegador não liberou o " + what + " em 12s — provavelmente está esperando você clicar em Permitir no aviso do navegador. Se o aviso não aparece, clica no cadeado 🔒 na barra de endereço, libera o microfone pra este site, recarrega a página e tenta de novo.";
+  else if(e && e.name==="InsecureContextError")
+    msg = "O navegador só libera microfone/câmera em página segura (https). Abre a BNET pelo link oficial ou baixa o app de PC/celular.";
+  else if(e && e.name==="NotSupportedError")
+    msg = "Este navegador não deixa a BNET usar microfone/câmera (comum no navegador de dentro de outro app). Abre no Chrome/Safari ou baixa o app de PC/celular.";
+  else if(e && (e.name==="NotAllowedError" || e.name==="PermissionDeniedError" || e.name==="SecurityError"))
+    msg = "Permissão negada pro " + what + ". No navegador: clica no cadeado 🔒 na barra de endereço → libera o microfone pra este site → recarrega a página e tenta de novo. No app de PC/celular isso já vem liberado.";
+  else if(e && (e.name==="NotFoundError" || e.name==="OverconstrainedError"))
+    msg = "Não achei " + what + " neste aparelho. Confere se ele existe e não está sendo usado por outro app.";
+  else if(e && e.name==="NotReadableError")
+    msg = "O " + what + " está ocupado por outro app/programa. Fecha o outro uso e tenta de novo.";
   else
-    toast("Não consegui acessar o " + what + ". Confere as permissões e tenta de novo.", true);
+    msg = "Não consegui acessar o " + what + ". Confere as permissões (cadeado 🔒 na barra de endereço) e tenta de novo.";
+  toast(msg, true);
+  return msg;
 }
 async function replaceVideoTrackEverywhere(track){
   const jobs = [];
@@ -3468,8 +3851,13 @@ async function startCall(targetPeerId, video){
     return;
   }
   stopDeviceTest(); /* teste aberto segura mic/câmera e pode deixar a chamada muda */
+  micErrorMsg = ""; renderCallStatus();
   try{ await (mediaWarmPromise && mediaWarmVideo===!!video ? mediaWarmPromise : getMedia(video)); mediaWarmPromise = null; }
-  catch(e){ mediaError(e, video ? "microfone/câmera" : "microfone"); return; }
+  catch(e){
+    micErrorMsg = mediaError(e, video ? "microfone/câmera" : "microfone");
+    renderCallStatus(); updateCallUI();
+    return;
+  }
   let at = micTrack();
   if(!at || at.readyState !== "live" || at.muted) at = await ensureLiveMic();
   if(at){ at.enabled = true; watchMicTrack(at); }
@@ -4825,7 +5213,7 @@ function firestoreErrorMsg(e){
   if(e && e.code === "handle-taken") return "Esse @usuario já é de outro amigo. Escolhe outro.";
   const code = (e && e.code) || "";
   if(code === "permission-denied" || code === "firestore/permission-denied")
-    return "O Firestore negou o acesso. No console: Firestore Database precisa existir e as Regras precisam estar publicadas (abre Ajuda / configurar Firebase pra copiar as regras).";
+    return "O Firestore negou o acesso. Se as regras já estão publicadas no console, fecha e abre a BNET pra pegar a versão mais nova (confere a versão na edição de perfil); se continuar, manda print pro Miguel.";
   if(code === "unavailable" || code === "firestore/unavailable" || code === "auth/network-request-failed")
     return "Sem conexão com o Firebase agora. Confere sua internet e tenta de novo.";
   if(code === "failed-precondition" || code === "firestore/failed-precondition")
@@ -5273,7 +5661,7 @@ function startFriendsDmListeners(){
     renderFriends(); buildNav(); renderSideChannels(); updateTitleBadge();
   }, e=>{
     console.warn("DMs Firestore (regras novas?)", e);
-    toast("As conversas privadas não carregaram: " + firestoreErrorMsg(e) + " Publica as regras novas (Ajuda / configurar Firebase).", true);
+    toast("As conversas privadas não carregaram: " + firestoreErrorMsg(e), true);
   });
 }
 function stopFriendsDmListeners(){
@@ -5290,16 +5678,23 @@ function clearFriendsDmState(){
 async function ensureDmDoc(otherUid){
   const dmId = dmIdFor(fbUser.uid, otherUid);
   const ref = FB.doc(fbDb, "dms", dmId);
-  const snap = await FB.getDoc(ref);
   const other = profileForUid(otherUid);
   const profiles = {}; profiles[fbUser.uid] = publicProfile(); profiles[otherUid] = sanitizeProfile(other);
-  if(!snap.exists()){
-    await FB.setDoc(ref, { memberUids:[fbUser.uid, otherUid], memberProfiles:profiles,
-      lastMessage:null, call:null, createdAt:Date.now(), updatedAt:Date.now() });
-  }else{
-    await FB.setDoc(ref, { memberProfiles:profiles, updatedAt:Date.now() }, { merge:true }).catch(()=>{});
+  /* NUNCA getDoc aqui: conversa nova ainda não existe e a regra de leitura
+     exige ser membro do documento — doc inexistente é NEGADO (não volta
+     "não existe"), então a conversa nunca era criada. Em vez disso:
+     1) merge sem memberUids: se a conversa já existe, atualiza perfis;
+        se não existe, é create sem memberUids e a regra nega (esperado).
+     2) merge com memberUids ordenados: cria a conversa nova sem apagar
+        lastMessage/call se ela tiver acabado de nascer do outro lado. */
+  try{
+    await FB.setDoc(ref, { memberProfiles:profiles, updatedAt:Date.now() }, { merge:true });
+    return dmId;
+  }catch(e1){
+    await FB.setDoc(ref, { memberUids:[fbUser.uid, otherUid].sort(), memberProfiles:profiles,
+      createdAt:Date.now(), updatedAt:Date.now() }, { merge:true });
+    return dmId;
   }
-  return dmId;
 }
 async function addFriendUid(otherUid, openAfter){
   if(!fbUser || !FB){ requireGroupAccount("pra adicionar amigos"); return false; }
@@ -5317,7 +5712,7 @@ async function addFriendUid(otherUid, openAfter){
     if(openAfter) openDm(otherUid);
     return true;
   }catch(e){
-    toast("Não consegui adicionar: " + firestoreErrorMsg(e) + " Se acabou de atualizar, publica as regras novas do Firestore.", true);
+    toast("Não consegui adicionar: " + firestoreErrorMsg(e), true);
     return false;
   }
 }
@@ -5464,7 +5859,9 @@ async function openDm(otherUid){
   clearDmMsgPhoto();
   renderDmHead(); renderDmMessages();
   showView("dm");
-  try{ await ensureDmDoc(otherUid); }catch(e){ toast("Não consegui abrir a conversa: " + firestoreErrorMsg(e) + " Publica as regras novas do Firestore.", true); }
+  try{ await ensureDmDoc(otherUid); }
+  catch(e){ dmMsgsLoaded = true; renderDmMessages();
+    toast("Não consegui abrir a conversa: " + firestoreErrorMsg(e), true); return; }
   subscribeDmMessages(currentDmId);
   markDmRead(currentDmId);
 }
@@ -5529,6 +5926,7 @@ async function sendDmMessage(text){
   const image = dmMsgImage; clearDmMsgPhoto();
   const msg = { authorUid:fbUser.uid, author:publicProfile(), text:text||"", image:image||"", time:Date.now(), reactions:{}, channel:"chat-de-texto" };
   try{
+    await ensureDmDoc(currentDmUid);
     const ref = FB.doc(FB.collection(fbDb, "dms", currentDmId, "messages"));
     await FB.setDoc(ref, msg);
     await FB.updateDoc(FB.doc(fbDb, "dms", currentDmId), {
@@ -5629,7 +6027,7 @@ async function startDmCall(otherUid, video){
       }
     }, 45000);
   }catch(e){
-    setRoomState("err", "Não consegui chamar " + p.name + ": " + firestoreErrorMsg(e) + " Se acabou de atualizar, publica as regras novas do Firestore.");
+    setRoomState("err", "Não consegui chamar " + p.name + ": " + firestoreErrorMsg(e));
     lastEntry = { kind:"dm-call", otherUid, video:!!video };
     renderCallStatus();
   }
@@ -5650,7 +6048,7 @@ function becomeDmHost(p, video){
   peer.on("open", id=>{
     clearTimeout(watchdog);
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
     setRoomWaitMsg("Chamando " + p.name + "… esperando atender 📞");
     renderCallStatus();
@@ -5696,7 +6094,7 @@ function joinDmRoom(){
   peer.on("open", id=>{
     myPeerId = id;
     hostConn = peer.connect(dmPeerId(dmCall.dmId), { reliable:true, metadata:{ profile:publicProfile() } });
-    hostConn.on("open", ()=>{ hostConn.send({ type:"hello", profile:publicProfile(), state:myMediaState(), token:joinToken }); });
+    hostConn.on("open", ()=>{ hostConn.send({ type:"hello", profile:publicProfile(), uid:fbUser ? fbUser.uid : "", state:myMediaState(), token:joinToken }); });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
       if(roomState==="wait" && roomKind==="dm" && dmJoining && !intentionalLeave){
@@ -6596,7 +6994,15 @@ function enterGroupRoom(g, action, chan){
   roomKind = "grupo"; roomGroupId = g.id; roomGroupName = g.name; roomCode = "";
   roomVoiceChan = chan; pendingVoiceChan = chan;
   pendingGroupObj = g; pendingGroupAction = action; groupRoomAttempts = 0;
+  groupJoinDeadline = Date.now() + 45000; groupJoinStage = "sinalizacao"; micErrorMsg = "";
+  if(bnetIsBrowser() && navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({ name:"microphone" }).then(st=>{
+      if(st && st.state === "denied" && roomKind === "grupo" && roomGroupId === g.id)
+        toast("🎙️ O microfone está bloqueado neste navegador: clica no cadeado 🔒 na barra de endereço, libera o microfone pra este site e recarrega a página. Sem isso você entra no canal mas ninguém te ouve.", true);
+    }).catch(()=>{});
+  }
   groupHostSeen = false; groupTokenRetried = false; groupForceFreshToken = false;
+  groupTokenCandidates = []; groupTokenIdx = 0; groupTokenDenied = false;
   lastEntry = { kind:"group", gid:g.id, g, action, chan };
   buildNav();
   showView("call");
@@ -6623,30 +7029,37 @@ function finishGroupRoomEntry(){
    le, pelas regras). Quem entra le o token e apresenta no hello; o host
    so aceita quem apresentou. Sem token, ninguem de fora entra no canal.
    Atalho rápido: o token já vem no snapshot de presença que a tela tem. */
-function cachedRoomToken(gid, chan){
-  if(voicePresence.gid !== gid) return "";
-  const now = Date.now(); let token = "";
-  Object.values(voicePresence.map).forEach(v=>{
-    /* token vale por 10 min: a presenca de quem abriu pode atrasar com a
-       aba em segundo plano, mas o token continua sendo o mesmo segredo.
-       (A LISTA de quem esta no canal continua valendo 75s.) */
-    if(v.host && v.channel === chan && v.roomToken && now - v.time < 600000) token = v.roomToken;
+function cachedTokenCandidates(gid, chan){
+  const now = Date.now(), out = [];
+  presenceEntries(gid).forEach(e=>{
+    /* exclui so a MINHA sessao/aparelho: presenca velha deste aparelho
+       com token antigo competia com o token atual -> join-denied.
+       Mas a mesma conta em OUTRO aparelho (navegador x PC x celular)
+       e anfitriao de verdade e o token dela vale. */
+    if(isMyPresenceEntry(e)) return;
+    if(e.host && !e.kicked && e.channel === chan && e.roomToken && now - e.time < 180000)
+      out.push({ token:e.roomToken, time:e.time });
   });
-  return token;
+  out.sort((a,b)=> b.time - a.time);
+  return [...new Set(out.map(x=>x.token))];
+}
+function cachedRoomToken(gid, chan){
+  return cachedTokenCandidates(gid, chan)[0] || "";
 }
 function hostPresenceSeen(gid, chan){
-  if(voicePresence.gid !== gid) return false;
   const now = Date.now();
-  return Object.values(voicePresence.map).some(v=> v.channel === chan && now - v.time < 600000);
+  return presenceEntries(gid).some(e=> !isMyPresenceEntry(e) && !e.kicked && e.channel === chan && now - e.time < 180000);
 }
 async function fetchRoomToken(gid, chan, forceFresh){
-  /* devolve {token, hostSeen}: hostSeen diz se ja tem gente no canal —
-     se tem, o convidado NUNCA tenta virar anfitriao, so reconecta. */
+  /* devolve {token, tokens, hostSeen, denied}: tokens = candidatos do
+     mais fresco pro mais velho (presenca de anfitriao anterior pode
+     sobrar minutos); se o host recusar um, o convidado tenta o proximo
+     em vez de desistir. hostSeen: ja tem gente -> nunca virar anfitriao. */
   if(!forceFresh){
-    const cached = cachedRoomToken(gid, chan);
-    if(cached) return { token:cached, hostSeen:true };
+    const cached = cachedTokenCandidates(gid, chan);
+    if(cached.length) return { token:cached[0], tokens:cached, hostSeen:true };
   }
-  if(!fbUser || !FB || !fbDb) return { token:"", hostSeen:hostPresenceSeen(gid, chan) };
+  if(!fbUser || !FB || !fbDb) return { token:"", tokens:[], hostSeen:hostPresenceSeen(gid, chan) };
   let hostSeen = hostPresenceSeen(gid, chan);
   for(let i = 0; i < 4; i++){
     try{
@@ -6654,27 +7067,31 @@ async function fetchRoomToken(gid, chan, forceFresh){
         FB.getDocs(FB.collection(fbDb, "groups", gid, "voicePresence")),
         new Promise((_, rej)=> setTimeout(()=> rej(new Error("timeout")), 3000))
       ]);
-      const now = Date.now();
-      let token = "";
+      const now = Date.now(), cands = [];
       snap.docs.forEach(d=>{
-        const v = d.data() || {};
-        if(Number(v.channel) === chan && now - (Number(v.time)||0) < 600000){
-          hostSeen = true;
-          if(v.host && v.roomToken) token = String(v.roomToken);
-        }
+        let v = {};
+        try{ v = d.data({ serverTimestamps:"estimate" }) || {}; }catch(e){ v = d.data() || {}; }
+        expandPresenceDoc(d.id, v).entries.forEach(e=>{
+          if(isMyPresenceEntry(e)) return; /* so minha sessao nao vale; outro aparelho da mesma conta vale */
+          if(e.channel === chan && !v.kicked && now - e.time < 180000){
+            hostSeen = true;
+            if(e.host && e.roomToken) cands.push({ token:e.roomToken, time:e.time });
+          }
+        });
       });
-      if(token) return { token, hostSeen:true };
-      if(!hostSeen) return { token:"", hostSeen:false }; /* canal vazio: eu abro */
-      /* tem gente mas o token ainda nao apareceu (presenca atrasada):
-         espera um pouco e busca de novo em vez de bater na porta errada */
+      cands.sort((a,b)=> b.time - a.time);
+      const tokens = [...new Set(cands.map(x=>x.token))];
+      if(tokens.length) return { token:tokens[0], tokens, hostSeen:true };
+      if(!hostSeen) return { token:"", tokens:[], hostSeen:false }; /* canal vazio: eu abro */
     }catch(e){
-      console.warn("Token do canal de voz (regras publicadas?)", e);
+      console.warn("Token do canal de voz", e);
       if(e && (e.code === "permission-denied" || /permission/i.test(String(e.message||""))))
-        return { token:"", hostSeen:true, denied:true };
+        return { token:"", tokens:[], hostSeen:true, denied:true };
     }
     if(i < 3) await new Promise(r=> setTimeout(r, 1300));
   }
-  return { token:cachedRoomToken(gid, chan), hostSeen };
+  const cached = cachedTokenCandidates(gid, chan);
+  return { token:cached[0]||"", tokens:cached, hostSeen };
 }
 function groupEntryFailed(msg){
   groupJoining = false;
@@ -6687,7 +7104,9 @@ function groupEntryFailed(msg){
 function tryJoinGroupRoom(){
   const g = pendingGroupObj;
   if(!g) return;
+  if(groupJoinExpired()){ groupEntryFailed(groupJoinTimeoutMsg()); return; }
   groupRoomAttempts++;
+  groupJoinStage = "sinalizacao";
   cleanupPeer();
   isHost = false; groupJoining = true; roomToken = "";
   const attempt = groupRoomAttempts;
@@ -6696,8 +7115,11 @@ function tryJoinGroupRoom(){
   setRoomState("wait", "Entrando no canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "”… conectando" + (attempt>1 ? " (tentativa " + attempt + ")" : ""));
   renderCallStatus();
   /* PeerJS e token do Firestore AO MESMO TEMPO (antes era um depois do outro) */
-  const tokenPromise = fetchRoomToken(g.id, pendingVoiceChan, fresh);
-  peer = newPeer("rede-dos-amigos-guest-" + uid());
+  const queuedToken = (!fresh && groupTokenCandidates[groupTokenIdx]) ? groupTokenCandidates[groupTokenIdx] : "";
+  const tokenPromise = queuedToken
+    ? Promise.resolve({ token:queuedToken, tokens:groupTokenCandidates, hostSeen:true })
+    : fetchRoomToken(g.id, pendingVoiceChan, fresh);
+  peer = newPeer("rede-dos-amigos-guest-" + uid(), groupRoomAttempts >= 3); /* 3a tentativa: so relay TURN */
   if(!peer){ groupJoining = false; return; }
   const myPeer = peer;
   let peerReady = false, tokenReady = false, connected = false, joinTokenLocal = "", handedOff = false;
@@ -6708,11 +7130,11 @@ function tryJoinGroupRoom(){
   const maybeConnect = ()=>{
     if(connected || !peerReady || !tokenReady) return;
     if(peer !== myPeer || pendingGroupObj !== g || roomState !== "wait") return;
-    connected = true; stage = "conectando";
+    connected = true; stage = "conectando"; groupJoinStage = "conectando";
     setRoomWaitMsg("Entrando no canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "”… achando quem já está lá");
     hostConn = peer.connect(groupHostId(g.id, pendingVoiceChan), { reliable:true, metadata:{ profile:publicProfile() } });
     const myConn = hostConn;
-    hostConn.on("open", ()=>{ stage = "aguardando"; myConn.send({ type:"hello", profile:publicProfile(), state:myMediaState(), token:joinTokenLocal }); });
+    hostConn.on("open", ()=>{ stage = "aguardando"; groupJoinStage = "aguardando"; myConn.send({ type:"hello", profile:publicProfile(), uid:fbUser ? fbUser.uid : "", state:myMediaState(), token:joinTokenLocal }); });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
       clearTimeout(slowTimer);
@@ -6723,9 +7145,10 @@ function tryJoinGroupRoom(){
         clearTimeout(watchdog);
         setTimeout(()=>{
           if(roomState !== "wait" || roomKind !== "grupo" || !pendingGroupObj) return;
-          if(groupHostSeen && attempt < 4) tryJoinGroupRoom();
+          if(groupJoinExpired()) groupEntryFailed(groupJoinTimeoutMsg());
+          else if(groupHostSeen && attempt < 4) tryJoinGroupRoom();
           else if(!groupHostSeen) becomeGroupHost();
-          else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora). Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
+          else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
         }, 600);
         return;
       }
@@ -6751,6 +7174,7 @@ function tryJoinGroupRoom(){
           pendingGroupAction = wasSharing ? "screen" : wasCam ? "video" : "voice";
           pendingVoiceChan = roomVoiceChan;
           groupRoomAttempts = 0; groupHostSeen = false; groupTokenRetried = false; groupForceFreshToken = true;
+          groupJoinDeadline = Date.now() + 45000; groupJoinStage = "sinalizacao";
           setRoomState("wait", "Reconectando no canal 🔊 Voz " + roomVoiceChan + "…");
           renderCallStatus();
           setTimeout(()=>{
@@ -6775,14 +7199,17 @@ function tryJoinGroupRoom(){
       clearTimeout(watchdog); clearTimeout(slowTimer);
       setTimeout(()=>{
         if(roomState !== "wait" || roomKind !== "grupo" || !pendingGroupObj) return;
-        if(attempt < 4) tryJoinGroupRoom();
-        else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora). Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
+        if(groupJoinExpired()) groupEntryFailed(groupJoinTimeoutMsg());
+        else if(attempt < 4) tryJoinGroupRoom();
+        else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
       }, 500);
     };
   };
   tokenPromise.then(info=>{
     if(peer !== myPeer) return;
     joinTokenLocal = info.token || ""; joinToken = joinTokenLocal;
+    if(info.tokens && info.tokens.length && !queuedToken){ groupTokenCandidates = info.tokens; groupTokenIdx = Math.max(0, info.tokens.indexOf(joinTokenLocal)); }
+    groupTokenDenied = !!info.denied;
     if(info.hostSeen) groupHostSeen = true;
     tokenReady = true; maybeConnect();
   });
@@ -6794,13 +7221,14 @@ function tryJoinGroupRoom(){
     clearTimeout(slowTimer);
     if(roomState==="wait" && roomKind==="grupo" && groupJoining && peer === myPeer && !handedOff){
       handedOff = true;
-      if(stage === "sinalizacao" && !groupHostSeen) becomeGroupHost(); /* canal vazio */
+      if(groupJoinExpired()) groupEntryFailed(groupJoinTimeoutMsg());
+      else if(stage === "sinalizacao" && !groupHostSeen) becomeGroupHost(); /* canal vazio */
       else if(attempt < 4) tryJoinGroupRoom(); /* anfitriao existe: reconecta */
       else groupEntryFailed(stage === "sinalizacao"
-        ? "O servidor de chamadas não respondeu. Toca em tentar de novo em alguns segundos."
-        : "Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora). Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
+        ? "O servidor de chamadas não respondeu. No navegador, extensão/VPN/firewall pode bloquear — toca em tentar de novo em alguns segundos ou usa o app de PC/celular."
+        : "Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
     }
-  }, 25000);
+  }, Math.min(25000, Math.max(4000, (groupJoinDeadline || Date.now() + 25000) - Date.now())));
   peer.on("open", id=>{
     if(peer !== myPeer) return;
     myPeerId = id; peerReady = true; maybeConnect();
@@ -6809,7 +7237,10 @@ function tryJoinGroupRoom(){
 function becomeGroupHost(){
   const g = pendingGroupObj;
   if(!g) return;
-  if(groupRoomAttempts > 5){
+  groupRoomAttempts++; /* virar anfitriao tambem conta: sem loop eterno */
+  groupJoinStage = "abrindo";
+  if(groupJoinExpired()){ groupEntryFailed(groupJoinTimeoutMsg()); return; }
+  if(groupRoomAttempts > 7){
     pendingGroupObj = null;
     groupEntryFailed("Não consegui abrir o canal de voz: o servidor de chamadas não respondeu. Toca em tentar de novo em alguns segundos.");
     return;
@@ -6824,15 +7255,16 @@ function becomeGroupHost(){
   const myPeer = peer;
   watchdog = setTimeout(()=>{
     if(roomState==="wait" && roomKind==="grupo" && peer === myPeer){
-      if(groupRoomAttempts < 4){ tryJoinGroupRoom(); }
-      else { pendingGroupObj = null; groupEntryFailed("Demorou demais pra abrir o canal de voz: o servidor de chamadas não respondeu. Toca em tentar de novo em alguns segundos."); }
+      if(groupJoinExpired()){ pendingGroupObj = null; groupEntryFailed(groupJoinTimeoutMsg()); }
+      else if(groupRoomAttempts < 4){ tryJoinGroupRoom(); }
+      else { pendingGroupObj = null; groupEntryFailed("Demorou demais pra abrir o canal de voz: o servidor de chamadas não respondeu. No navegador, extensão/VPN/firewall pode bloquear — toca em tentar de novo em alguns segundos ou usa o app de PC/celular."); }
     }
-  }, 20000);
+  }, Math.min(20000, Math.max(4000, (groupJoinDeadline || Date.now() + 20000) - Date.now())));
   peer.on("open", id=>{
     if(peer !== myPeer) return;
     clearTimeout(watchdog);
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
     syncVoicePresence(true); /* publica presença + token pros membros entrarem rápido */
     toast("Canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "” aberto! Quem do grupo clicar no canal entra direto.");
@@ -6933,6 +7365,197 @@ updateCallUI = function(){ _origUpdateCallUI(); refreshUserBar(); refreshCallFlo
    do resto do app: arrasta pra onde quiser (encaixa na borda ao soltar),
    o × encolhe pra uma bolinha, e clicar abre o painel da chamada
    (participantes, mute, câmera, tela, sair). */
+
+/* ===== popup EXTERNO (sai da janela do app) =====
+   PC (Electron): janela always-on-top via ponte __bnetNativePopup.
+   Android: overlay por cima dos outros apps (permissao especial).
+   Navegador Chrome/Edge: Document Picture-in-Picture.
+   Sem nenhum: popup interno quadrado (fallback).
+   Grade quadrada adaptativa ate 6: 1=1x1, 2=2x1, 3-4=2x2, 5-6=3x2.
+   Video se camera ligada, senao avatar/nome, contorno verde falando.
+   Pro nativo vai um quadro composto (canvas) 5x/s; pro PiP vai DOM
+   com os videos de verdade. */
+let cfExternal = ""; /* "" | "native" | "pip" */
+let cfPipWin = null, cfFrameTimer = null, cfGridSig = "";
+const cfVideoEls = new Map(), cfPhotoEls = new Map();
+function cfCols(n){ return n<=1?1:n<=4?2:3; }
+function cfParticipants(){
+  const list=[...members.entries()];
+  const arr=(list.length?list:[[myPeerId||"self",{profile:me,self:true}]]).slice(0,6);
+  return arr.map(([pid,m])=>{
+    const st=m.self?myMediaState():sanitizeMediaState(m.state);
+    const key=m.self?"self":pid;
+    const an=speakAnalysers.get(key);
+    return {pid,name:m.self?"Você":(m.profile.name||"Amigo"),profile:m.profile,self:!!m.self,
+      cam:!!st.cam,mic:st.mic!==false,speaking:!!(an&&an.on)};
+  });
+}
+function cfStreamFor(part){
+  if(part.self) return (localStream&&camOn)?localStream:null;
+  const r=remoteStreams.get(part.pid); if(!r) return null;
+  const vt=r.getVideoTracks()[0];
+  return (vt&&!vt.muted&&part.cam)?r:null;
+}
+function cfVideoEl(part){
+  let v=cfVideoEls.get(part.pid);
+  if(!v){ v=document.createElement("video"); v.muted=true; v.playsInline=true; v.autoplay=true; cfVideoEls.set(part.pid,v); }
+  const stream=cfStreamFor(part);
+  if(stream){ if(v.srcObject!==stream)v.srcObject=stream; const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{}); }
+  else if(v.srcObject) v.srcObject=null;
+  return stream?v:null;
+}
+function renderCfGridInto(gridEl, doc){
+  const parts=cfParticipants(), n=parts.length, cols=cfCols(n), rows=Math.ceil(n/cols);
+  const sig=parts.map(x=>x.pid+":"+(x.cam?1:0)+":"+(x.mic?1:0)+":"+x.name).join("|");
+  gridEl.style.gridTemplateColumns="repeat("+cols+",1fr)";
+  gridEl.style.gridTemplateRows="repeat("+rows+",1fr)";
+  if(sig!==gridEl._cfSig){
+    gridEl._cfSig=sig; gridEl.innerHTML="";
+    parts.forEach(part=>{
+      const cell=doc.createElement("span"); cell.className="cf-cell"; cell.dataset.cfmember=part.pid;
+      const fb=doc.createElement("span"); fb.className="cf-fallback"; fb.innerHTML=avatarHTML(part.profile);
+      const nm=doc.createElement("span"); nm.className="cf-name"; nm.textContent=part.name+(part.mic?"":" 🔇");
+      cell.appendChild(fb); cell.appendChild(nm); gridEl.appendChild(cell);
+    });
+    for(let i=n;i<cols*rows;i++){ const e=doc.createElement("span"); e.className="cf-cell"; gridEl.appendChild(e); }
+  }
+  [...gridEl.querySelectorAll(".cf-cell[data-cfmember]")].forEach((cell,i)=>{
+    const part=parts[i]; if(!part)return;
+    cell.classList.toggle("speaking",part.speaking);
+    let v=cell.querySelector("video");
+    const stream=cfStreamFor(part);
+    if(stream){
+      if(!v){ v=doc.createElement("video"); v.muted=true; v.playsInline=true; v.autoplay=true; cell.insertBefore(v,cell.firstChild); }
+      if(v.srcObject!==stream)v.srcObject=stream;
+      v.style.display=""; const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});
+    }else if(v){ v.style.display="none"; if(v.srcObject)v.srcObject=null; }
+  });
+}
+function cfCompositeFrame(){
+  const parts=cfParticipants(), n=parts.length, cols=cfCols(n), rows=Math.ceil(n/cols);
+  const S=360, cv=cfCompositeFrame._cv||(cfCompositeFrame._cv=document.createElement("canvas"));
+  cv.width=S; cv.height=S;
+  const c=cv.getContext("2d"); c.fillStyle="#111214"; c.fillRect(0,0,S,S);
+  const cw=S/cols, ch=S/rows, gap=3;
+  parts.forEach((part,i)=>{
+    const x=(i%cols)*cw+gap/2, y=Math.floor(i/cols)*ch+gap/2, w=cw-gap, h=ch-gap;
+    c.save(); c.beginPath(); c.roundRect(x,y,w,h,10); c.clip();
+    const v=cfVideoEl(part);
+    if(v&&v.videoWidth){
+      const scale=Math.max(w/v.videoWidth,h/v.videoHeight), dw=v.videoWidth*scale, dh=v.videoHeight*scale;
+      c.drawImage(v,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+    }else{
+      c.fillStyle="#2b2d31"; c.fillRect(x,y,w,h);
+      const photo=safeImg(part.profile.photo);
+      let drew=false;
+      if(photo){
+        let img=cfPhotoEls.get(part.pid);
+        if(!img){ img=new Image(); img.src=photo; cfPhotoEls.set(part.pid,img); }
+        if(img.complete&&img.naturalWidth){
+          const r=Math.min(w,h)*0.30, cx=x+w/2, cy=y+h/2;
+          c.save(); c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.clip();
+          const sc=Math.max((r*2)/img.naturalWidth,(r*2)/img.naturalHeight);
+          c.drawImage(img,cx-img.naturalWidth*sc/2,cy-img.naturalHeight*sc/2,img.naturalWidth*sc,img.naturalHeight*sc);
+          c.restore(); drew=true;
+        }
+      }
+      if(!drew){
+        const r=Math.min(w,h)*0.30, cx=x+w/2, cy=y+h/2;
+        c.fillStyle=/^#[0-9a-fA-F]{6}$/.test(part.profile.color||"")?part.profile.color:"#5865f2";
+        c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fill();
+        c.fillStyle="#fff"; c.font="700 "+Math.round(r*0.95)+"px system-ui,sans-serif";
+        c.textAlign="center"; c.textBaseline="middle";
+        c.fillText(part.profile.avatar||(part.name||"?").slice(0,1).toUpperCase(),cx,cy+1);
+      }
+    }
+    const label=part.name+(part.mic?"":" 🔇");
+    c.font="700 13px system-ui,sans-serif"; c.textAlign="left"; c.textBaseline="middle";
+    const tw=Math.min(w-10,c.measureText(label).width+14);
+    c.fillStyle="rgba(0,0,0,.62)"; c.beginPath(); c.roundRect(x+5,y+h-24,tw,19,9); c.fill();
+    c.fillStyle="#fff"; c.fillText(label,x+12,y+h-14,tw-12);
+    c.restore();
+    if(part.speaking){ c.strokeStyle="#23a55a"; c.lineWidth=5; c.beginPath(); c.roundRect(x+2,y+2,w-4,h-4,10); c.stroke(); }
+  });
+  try{ return cv.toDataURL("image/jpeg",0.72); }catch(e){ return ""; }
+}
+function cfMuted(){ return !!(localStream&&localStream.getAudioTracks()[0]&&!localStream.getAudioTracks()[0].enabled); }
+function cfTitle(){ return roomKind==="dm"?("📞 "+(roomGroupName||"Ligação")):("🔊 Voz "+roomVoiceChan+" · "+(roomGroupName||"Canal de voz")); }
+function cfPushExternal(){
+  if(cfExternal==="native"&&window.__bnetNativePopup){
+    try{ window.__bnetNativePopup.update({frame:cfCompositeFrame(),muted:cfMuted(),title:cfTitle()}); }catch(e){}
+  }else if(cfExternal==="pip"&&cfPipWin&&!cfPipWin.closed){
+    const g=cfPipWin.document.querySelector("#cfPipGrid");
+    if(g) renderCfGridInto(g,cfPipWin.document);
+    const mb=cfPipWin.document.querySelector("#cfPipMute");
+    if(mb) mb.textContent=cfMuted()?"🔇":"🎤";
+    const t=cfPipWin.document.querySelector("#cfPipTitle");
+    if(t) t.textContent=cfTitle();
+  }
+}
+function cfStartFrameLoop(){ cfStopFrameLoop(); cfPushExternal(); cfFrameTimer=setInterval(cfPushExternal,200); }
+function cfStopFrameLoop(){ if(cfFrameTimer){ clearInterval(cfFrameTimer); cfFrameTimer=null; } }
+function cfHandleAction(action){
+  if(action==="open"){ showView("call"); }
+  else if(action==="mute"){ if(inCall&&localStream)$("#ctlMute").click(); refreshCallFloat(); }
+  else if(action==="hang"){ $("#ctlHang").click(); }
+  else if(action==="close"||action==="closed"){ cfExternal=""; cfStopFrameLoop(); cfPipWin=null; cfSpawned=false; refreshCallFloat(); }
+}
+async function cfOpenExternal(){
+  /* 1) ponte nativa: PC Electron / Android overlay */
+  if(window.__bnetNativePopup&&typeof window.__bnetNativePopup.show==="function"){
+    try{
+      window.__bnetNativePopup.onAction(cfHandleAction);
+      const res=await window.__bnetNativePopup.show({frame:cfCompositeFrame(),muted:cfMuted(),title:cfTitle()});
+      if(res&&res.ok){ cfExternal="native"; cfStartFrameLoop(); return true; }
+      if(res&&res.needsPermission){
+        toast("Pra popup ficar por cima dos outros apps, libera \"exibir sobre outros apps\" pra BNET na tela que abriu, depois toca no Popup de novo. Por enquanto ele fica aqui dentro. 🪟");
+        return false;
+      }
+    }catch(e){}
+    return false;
+  }
+  /* 2) navegador: Document Picture-in-Picture (Chrome/Edge) */
+  if(window.documentPictureInPicture&&typeof window.documentPictureInPicture.requestWindow==="function"){
+    try{
+      const pip=await window.documentPictureInPicture.requestWindow({width:300,height:368});
+      cfPipWin=pip;
+      const d=pip.document;
+      d.title="BNET — chamada";
+      const st=d.createElement("style");
+      st.textContent="body{margin:0;background:#1e1f22;color:#f2f3f5;font-family:system-ui,sans-serif;padding:9px;box-sizing:border-box}"
+        +"#cfPipTitle{font-weight:800;font-size:13px;margin:0 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+        +".cf-grid{display:grid;gap:3px;width:100%;aspect-ratio:1/1;background:#111214;border-radius:12px;overflow:hidden}"
+        +".cf-cell{position:relative;overflow:hidden;background:#2b2d31;border-radius:8px;min-width:0;min-height:0}"
+        +".cf-cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
+        +".cf-cell .cf-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}"
+        +".cf-cell .av{width:44%;aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;overflow:hidden}"
+        +".cf-cell .av img{width:100%;height:100%;object-fit:cover}"
+        +".cf-cell .cf-name{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px}"
+        +".cf-cell.speaking{box-shadow:inset 0 0 0 3px #23a55a}"
+        +".row{display:flex;gap:6px;justify-content:center;margin-top:8px}"
+        +"button{width:40px;height:40px;border-radius:50%;border:0;background:#383a40;color:#fff;font-size:17px;cursor:pointer}"
+        +"button.hang{background:#e03131}";
+      d.head.appendChild(st);
+      d.body.innerHTML='<div id="cfPipTitle"></div><div class="cf-grid" id="cfPipGrid"></div>'
+        +'<div class="row"><button id="cfPipMute" title="Mutar/desmutar">🎤</button>'
+        +'<button class="hang" id="cfPipHang" title="Sair da chamada">📞</button>'
+        +'<button id="cfPipClose" title="Fechar popup (continua na chamada)">×</button></div>';
+      d.querySelector("#cfPipGrid").onclick=()=>cfHandleAction("open");
+      d.querySelector("#cfPipMute").onclick=()=>cfHandleAction("mute");
+      d.querySelector("#cfPipHang").onclick=()=>cfHandleAction("hang");
+      d.querySelector("#cfPipClose").onclick=()=>{ try{pip.close();}catch(e){} };
+      pip.addEventListener("pagehide",()=>{ if(cfExternal==="pip")cfHandleAction("closed"); });
+      cfExternal="pip"; cfStartFrameLoop(); return true;
+    }catch(e){ cfPipWin=null; return false; }
+  }
+  return false;
+}
+function cfCloseExternal(){
+  if(cfExternal==="native"&&window.__bnetNativePopup){ try{ window.__bnetNativePopup.hide(); }catch(e){} }
+  if(cfExternal==="pip"&&cfPipWin){ try{ cfPipWin.close(); }catch(e){} }
+  cfExternal=""; cfPipWin=null; cfStopFrameLoop();
+}
+
 function callFloatVisible(){
   /* Popup LOCAL: so aparece pra quem clicou no botaozinho de janela no
      menu da chamada (ctlPopup), no PC e no mobile. Nao sincroniza pra
@@ -6941,13 +7564,17 @@ function callFloatVisible(){
     && (roomKind === "grupo" || roomKind === "dm")
     && (inCall || roomState === "wait");
 }
-function spawnCallFloat(){
+async function spawnCallFloat(){
   cfSpawned = true;
+  const ext = await cfOpenExternal();
   refreshCallFloat();
-  toast("Popup da chamada na tela 🪟 Arrasta pra onde quiser, clica nele pra abrir o menu da chamada, × fecha sem sair.");
+  toast(ext
+    ? "Popup fora da janela 🪟 Fica por cima dos outros apps — arrasta pra onde quiser, clica pra voltar pra BNET, × fecha sem sair da chamada."
+    : "Popup da chamada na tela 🪟 Arrasta pra onde quiser, clica nele pra abrir o menu da chamada, × fecha sem sair.");
 }
 function closeCallFloat(){
   cfSpawned = false;
+  cfCloseExternal();
   refreshCallFloat();
 }
 function refreshCallFloat(){
@@ -6962,15 +7589,17 @@ function refreshCallFloat(){
     popBtn.setAttribute("aria-pressed", cfSpawned ? "true" : "false");
     popBtn.title = cfSpawned ? "Popup da chamada aberto — toca pra fechar" : "Mostrar o popup da chamada na tela (só pra você)";
   }
-  if(!inCall && roomState !== "wait") cfSpawned = false; /* acabou a chamada: proxima spawna de novo */
+  if(!inCall && roomState !== "wait"){ cfSpawned = false; cfCloseExternal(); } /* acabou a chamada */
   if(!callFloatVisible()){ box.hidden = true; return; }
-  box.hidden = false;
+  box.hidden = !!cfExternal; /* externo aberto: interno some pra nao duplicar */
   const list = [...members.entries()];
-  const shown = list.slice(0, 3);
-  $("#callFloatAvs").innerHTML =
-    (shown.length ? shown.map(([pid,m])=> '<span class="cf-av" data-cfmember="'+esc(pid)+'">'+avatarHTML(m.profile)+"</span>").join("")
-                  : '<span class="cf-av">'+avatarHTML(me)+"</span>")
-    + (list.length > 3 ? '<span class="cf-more">+'+(list.length-3)+"</span>" : "");
+  const gridBtn = $("#callFloatMain"), gridEl = $("#callFloatGrid");
+  if(gridBtn && gridEl){
+    const parts = cfParticipants(), cols = cfCols(parts.length), rows = Math.ceil(parts.length/cols);
+    gridBtn.style.gridTemplateColumns = "repeat("+cols+",1fr)";
+    gridBtn.style.gridTemplateRows = "repeat("+rows+",1fr)";
+    renderCfGridInto(gridEl, document);
+  }
   $("#callFloatTitle").textContent = roomKind === "dm"
     ? "📞 " + (roomGroupName || "Ligação")
     : "🔊 Voz " + roomVoiceChan + " · " + (roomGroupName || "Canal de voz");
@@ -6981,7 +7610,6 @@ function refreshCallFloat(){
     : (n > 1 ? n + " na chamada" : "só você por enquanto")
       + (muted ? ' · <span class="cf-muted">você está mutado</span>' : "")
       + (sharingScreen ? " · compartilhando tela" : "")
-      + " · toca pra abrir o menu"
       + " · v" + BNET_VERSION;
   const muteBtn = $("#callFloatMute");
   muteBtn.innerHTML = muted ? IC.micOff : IC.mic;
@@ -7052,10 +7680,8 @@ function clampCallFloat(){
   const minBtn = $("#callMinimize");
   if(minBtn) minBtn.onclick = ()=>{
     /* minimiza: spawna o popup e volta pra onde a pessoa estava */
-    cfSpawned = true;
     showView(lastNonCallView && lastNonCallView !== "call" ? lastNonCallView : (roomKind === "grupo" ? "grupo" : "feed"));
-    refreshCallFloat();
-    toast("Chamada minimizada — ela continua no popup. Clica nele pra abrir o menu. 🔊");
+    spawnCallFloat();
   };
 })();
 
@@ -7230,6 +7856,7 @@ function quemNameOf(pid){
   return m ? m.profile.name : "alguém";
 }
 function startQuem(){
+  if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado por enquanto */
   if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
     toast("Quem é? é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
     return;
@@ -7371,6 +7998,7 @@ function quemToResult(){
   renderQuem();
 }
 function handleQuem(d){
+  if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado: ignora versao antiga */
   if(!inCall || !d) return;
   if(d.action === "start"){
     if(quem && quem.id === d.gameId) return;
@@ -7489,6 +8117,7 @@ function renderQuem(){
 const SERR_W = 800, SERR_H = 500, SERR_R = 26, SERR_ORBIT = 46, SERR_SAW_R = 17;
 let serr = null; /* {id, master, phase, balls:[{pid,name,color,x,y,vx,vy,angle,dir,alive,dashAt}], winner, timer, lastT, startedAt} */
 function startSerrados(){
+  if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado por enquanto */
   if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
     toast("Serrados é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
     return;
@@ -7626,6 +8255,7 @@ function mySerrInput(action){
   else broadcast({ type:"serrados", action:"input", gameId:serr.id, input:action });
 }
 function handleSerrados(d){
+  if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado: ignora versao antiga */
   if(!inCall || !d) return;
   if(d.action === "start"){
     serr = { id:d.gameId, master:d.master, phase:"playing", balls:[], winner:null, timer:null };
@@ -7742,6 +8372,7 @@ function dgaEligible(){
   return dga ? dga.players.filter(p=> members.has(p.pid)) : [];
 }
 function openDesenhadivinha(){
+  if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado por enquanto */
   if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
     toast("Desenhadivinha é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
     return;
@@ -7992,6 +8623,7 @@ function dgaNextReveal(){
   dgaShowReveal();
 }
 function handleDesenha(d){
+  if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado: ignora versao antiga */
   if(!inCall || !d) return;
   if(d.action === "query"){
     if(dga && dga.king === myPeerId && dga.phase === "waiting") announceDgaLobby();
@@ -8246,9 +8878,12 @@ function refreshSecretMusicBtn(){
   }
 }
 function secretMusicVolume(elapsedMs){
-  /* fade-in longo e suave: ~90s de quase nada ate o volume cheio */
-  const t = Math.min(1, Math.max(0, elapsedMs / 90000));
-  return 0.002 + 0.848 * Math.pow(t, 2.2);
+  /* fade-in suave: comeca quase imperceptivel, em ~10s ja da pra
+     ouvir baixinho e chega no volume cheio em ~45s. (Antes era 90s
+     com curva pesada: volume ~0,01 aos 15s e ~0,08 aos 30s, ou seja
+     inaudivel por quase um minuto — parecia que nao tocava.) */
+  const t = Math.min(1, Math.max(0, elapsedMs / 45000));
+  return 0.01 + 0.84 * Math.pow(t, 1.6);
 }
 function playSecretMusic(startedAt, by){
   stopSecretMusic(true);
@@ -8263,15 +8898,27 @@ function playSecretMusic(startedAt, by){
   el.volume = secretMusicVolume(Date.now() - startedAt);
   document.body.appendChild(el);
   secretMusic = { el, startedAt, by, timer:null };
-  const p = el.play();
-  if(p && p.catch) p.catch(()=>{ /* autoplay bloqueado: destrava no proximo toque */ 
-    const unlock = ()=>{ el.play().catch(()=>{}); document.removeEventListener("pointerdown", unlock); };
-    document.addEventListener("pointerdown", unlock);
-  });
+  const tryPlay = ()=>{ const p = el.play(); if(p && p.catch) p.catch(()=>{}); };
+  tryPlay();
+  /* quem recebe nao clicou em nada: se o navegador bloquear o autoplay,
+     destrava no proximo toque/tecla e o timer abaixo fica tentando */
+  const unlock = ()=>{
+    if(!secretMusic || secretMusic.el !== el || !el.paused){
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("touchend", unlock);
+      document.removeEventListener("keydown", unlock);
+      return;
+    }
+    tryPlay();
+  };
+  document.addEventListener("pointerdown", unlock);
+  document.addEventListener("touchend", unlock);
+  document.addEventListener("keydown", unlock);
   secretMusic.timer = setInterval(()=>{
     if(!secretMusic) return;
     secretMusic.el.volume = secretMusicVolume(Date.now() - secretMusic.startedAt);
-    if(secretMusic.el.volume >= .85) clearInterval(secretMusic.timer);
+    if(secretMusic.el.paused) tryPlay();
+    if(secretMusic.el.volume >= .85 && !secretMusic.el.paused) clearInterval(secretMusic.timer);
   }, 500);
   refreshSecretMusicBtn();
 }
@@ -8294,7 +8941,7 @@ function stopSecretMusic(silent){
       const startedAt = Date.now();
       broadcast({ type:"secret-music", action:"start", startedAt });
       playSecretMusic(startedAt, myPeerId);
-      toast("🎵 Começou bem baixinha… vai subindo 🤫");
+      toast("🎵 Começou bem baixinha… em uns 10s já dá pra ouvir, e vai subindo 🤫");
     }
   };
 })();
@@ -8305,6 +8952,7 @@ function handleSecretMusic(d){
     const g = myGroups.find(x=> x.id === roomGroupId) || currentGroup();
     const sender = members.get(d._from);
     if(!g || !sender) return;
+    if(sender.uid && g.ownerUid && sender.uid !== g.ownerUid) return;
     playSecretMusic(Number(d.startedAt) || Date.now(), d._from);
   }else if(d.action === "stop"){
     stopSecretMusic();
